@@ -2,44 +2,44 @@
 SOLID is an acronym representing five core object-oriented design principles introduced by Robert C. Martin (Uncle Bob) to make software designs more understandable, flexible, and maintainable.
 
 S — Single Responsibility Principle (SRP)
- O — Open/Closed Principle (OCP)
- L — Liskov Substitution Principle (LSP)
- I — Interface Segregation Principle (ISP)
- D — Dependency Inversion Principle (DIP)
+O — Open/Closed Principle (OCP)
+L — Liskov Substitution Principle (LSP)
+I — Interface Segregation Principle (ISP)
+D — Dependency Inversion Principle (DIP)
 
-### Why SOLID Principles Are Necessary
+Why SOLID Principles Are Necessary
 
 It is entirely possible to write working code without following SOLID principles—especially for small scripts, prototypes, or throwaway applications. However, as an application grows in size and complexity, code written without SOLID principles becomes tightly coupled, rigid, fragile, and difficult to test.
 
 Problems Solved by SOLID:
 
- Rigidity: Every small change requires cascading updates across multiple unrelated classes.
- Fragility: Modifying one feature unexpectedly breaks seemingly unrelated parts of the application.
- Immobility: Code cannot be easily extracted and reused in other modules or projects because of tangled dependencies.
- Testing Bottlenecks: Classes with too many responsibilities and hardcoded dependencies are nearly impossible to unit test in isolation.
+Rigidity: Every small change requires cascading updates across multiple unrelated classes.
+Fragility: Modifying one feature unexpectedly breaks seemingly unrelated parts of the application.
+Immobility: Code cannot be easily extracted and reused in other modules or projects because of tangled dependencies.
+Testing Bottlenecks: Classes with too many responsibilities and hardcoded dependencies are nearly impossible to unit test in isolation.
 
 By applying SOLID, code transitions from a tightly coupled monolith into a modular, loosely coupled architecture where components can be safely modified, extended, and tested independently.
 
 ---
 
-## 1. Single Responsibility Principle (SRP)
+1. Single Responsibility Principle (SRP)
 
 "S" stands for Single Responsibility Principle (SRP).
 
-### Core Concept
+Core Concept
 
 A class should have one, and only one, reason to change, meaning it should hold only one primary responsibility or job within the system. If a class handles a particular entity, adding unrelated functionality (such as persistence, email notifications, formatting, or logging) directly into that same class violates SRP because different actors or business requirements would then force changes to the same file.
 
-### Identifying SRP Violations
+Identifying SRP Violations
 
 You can spot a violation of SRP when:
 
- A class has multiple unrelated methods (e.g., `User` handling data fields, database saving, and sending emails).
- Describing what a class does requires using the word "and" (e.g., "This class validates user input and saves it to the database and sends a confirmation email").
- Changes to UI formatting, business rules, or database schemas all require modifying the exact same class.
- The class grows excessively large ("God Class") and has high merge-conflict rates in version control.
+A class has multiple unrelated methods (e.g., `User` handling data fields, database saving, and sending emails).
+Describing what a class does requires using the word "and" (e.g., "This class validates user input and saves it to the database and sends a confirmation email").
+Changes to UI formatting, business rules, or database schemas all require modifying the exact same class.
+The class grows excessively large ("God Class") and has high merge-conflict rates in version control.
 
-### When and How to Implement SRP
+When and How to Implement SRP
 
 Apply SRP whenever a class mixes distinct layers of concern—such as business logic, data access, validation, or external communication.
 
@@ -78,40 +78,37 @@ public class UserService {
 
 ```
 
-### Advantages and Disadvantages of SRP
+Advantages and Disadvantages of SRP
 
- Advantages:
- High Maintainability: Bugs are isolated to specific, small classes, making them easy to locate and fix.
- Simplified Testing: Each class can be unit-tested independently with minimal mocking.
- Reduced Side Effects: Changing email templates will never risk breaking database queries.
- Better Team Collaboration: Multiple developers can work on different responsibilities without merge conflicts.
+Advantages:
+High Maintainability: Bugs are isolated to specific, small classes, making them easy to locate and fix.
+Simplified Testing: Each class can be unit-tested independently with minimal mocking.
+Reduced Side Effects: Changing email templates will never risk breaking database queries.
+Better Team Collaboration: Multiple developers can work on different responsibilities without merge conflicts.
 
-
- Disadvantages:
- Class Proliferation: Creates many small files and classes, which can make navigating the project directory harder for newcomers.
- Boilerplate & Indirection: Requires extra wiring (constructors, dependency injection, coordinator classes) to connect small components together.
-
-
+Disadvantages:
+Class Proliferation: Creates many small files and classes, which can make navigating the project directory harder for newcomers.
+Boilerplate & Indirection: Requires extra wiring (constructors, dependency injection, coordinator classes) to connect small components together.
 
 ---
 
-## 2. Open/Closed Principle (OCP)
+2. Open/Closed Principle (OCP)
 
 "O" stands for Open/Closed Principle (OCP).
 
-### Core Concept
+Core Concept
 
 Software entities (classes, modules, functions) should be open for extension, but closed for modification. You should be able to add new behavior or features to a system by writing new code rather than altering existing, already-tested source code.
 
-### Challenges Without OCP
+Challenges Without OCP
 
 If you do not follow OCP, adding a new feature—such as a new payment gateway, discount rule, or report format—forces you to open existing classes and insert new `if-else` or `switch` statements. This introduces regression risks into code that was already working in production, requires re-testing all existing branches, and causes core service classes to bloat indefinitely.
 
-### Deciding When to Apply OCP
+Deciding When to Apply OCP
 
 Apply OCP when you anticipate frequent variations or extensions in a specific domain area—such as payment methods, notification channels (SMS, Email, Push), shipping calculators, or file exporters. Do not preemptively abstract code that has no foreseeable variation.
 
-### Implementation Example
+Implementation Example
 
 Use interfaces or abstract classes to define a stable contract, then create concrete implementations for each new behavior:
 
@@ -154,42 +151,42 @@ public class PaymentService {
 
 ```
 
-### Disadvantages of OCP
+Disadvantages of OCP
 
- Increased Abstraction Complexity: Introducing interfaces and polymorphic hierarchies makes the codebase harder to trace at a glance compared to straightforward conditional logic.
- Over-Engineering Risk: Applying OCP everywhere before knowing where real changes will occur adds unnecessary layers of indirection without real benefit.
+Increased Abstraction Complexity: Introducing interfaces and polymorphic hierarchies makes the codebase harder to trace at a glance compared to straightforward conditional logic.
+Over-Engineering Risk: Applying OCP everywhere before knowing where real changes will occur adds unnecessary layers of indirection without real benefit.
 
-### Difference Between SRP and OCP
+Difference Between SRP and OCP
 
- SRP focuses on structuring responsibilities: ensuring each class does only one job so it has only one reason to change.
- OCP focuses on evolving behavior safely: using abstractions so new functionality can be plugged into the system without rewriting existing, tested code.
+SRP focuses on structuring responsibilities: ensuring each class does only one job so it has only one reason to change.
+OCP focuses on evolving behavior safely: using abstractions so new functionality can be plugged into the system without rewriting existing, tested code.
 
 ---
 
-## 3. Liskov Substitution Principle (LSP)
+3. Liskov Substitution Principle (LSP)
 
 "L" stands for Liskov Substitution Principle (LSP).
 
-### Meaning of "Liskov" and Historical Context
+Meaning of "Liskov" and Historical Context
 
 The principle is named after Barbara Liskov, a pioneering computer scientist who formulated the concept of behavioral subtyping in 1987.
 
 Before LSP was formally introduced, developers relied heavily on naive inheritance—grouping classes solely because they shared real-world nouns (e.g., modeling a `Square` as a subclass of `Rectangle`, or an `Ostrich` as a subclass of `Bird`). While this compiled cleanly, substituting a child class for its parent frequently broke program logic because the child class violated expectations established by the parent class.
 
-### Problems Without LSP (Even When Using SRP and OCP)
+Problems Without LSP (Even When Using SRP and OCP)
 
 Even if your classes each have a single responsibility (SRP) and extend a common base class or interface (OCP), improper inheritance hierarchies still cause severe bugs:
 
- Broken Contracts: A subclass overrides a parent method and alters its expected behavior, weakens postconditions, or strengthens preconditions.
- Runtime Exceptions: Subclasses throw `UnsupportedOperationException` for inherited methods they cannot fulfill (e.g., `Ostrich.fly()`).
- Type-Checking Hacks: Callers are forced to write `instanceof` checks to avoid crashes, which directly breaks OCP.
- Error Types: Violations of LSP do not cause compile-time errors—the code compiles because the method signatures match. Instead, they cause runtime errors (exceptions, crashes) or silent logical corruption.
+Broken Contracts: A subclass overrides a parent method and alters its expected behavior, weakens postconditions, or strengthens preconditions.
+Runtime Exceptions: Subclasses throw `UnsupportedOperationException` for inherited methods they cannot fulfill (e.g., `Ostrich.fly()`).
+Type-Checking Hacks: Callers are forced to write `instanceof` checks to avoid crashes, which directly breaks OCP.
+Error Types: Violations of LSP do not cause compile-time errors—the code compiles because the method signatures match. Instead, they cause runtime errors (exceptions, crashes) or silent logical corruption.
 
-### How to Identify LSP Fit
+How to Identify LSP Fit
 
 LSP applies whenever you use inheritance or interface implementation (`extends` or `implements`). Test your hierarchy with the "Is-Substitutable-For" rule: if a piece of code works with a base type `T`, it must continue to work identically without surprises when passed any subtype `S` of `T`. If a subclass needs to disable, ignore, or throw an error for an inherited method, the inheritance relationship is flawed.
 
-### Implementing LSP
+Implementing LSP
 
 Design inheritance hierarchies around behavioral capabilities rather than superficial real-world taxonomy, splitting interfaces or base classes so subclasses only inherit behaviors they genuinely support:
 
@@ -227,42 +224,42 @@ public class Ostrich implements Bird {
 
 ```
 
-### Problems Solved After Applying LSP
+Problems Solved After Applying LSP
 
- Eliminates unexpected runtime exceptions caused by unsupported inherited methods.
- Removes the need for defensive `instanceof` checks in client code.
- Guarantees reliable polymorphism so OCP extensions work safely without breaking callers.
+Eliminates unexpected runtime exceptions caused by unsupported inherited methods.
+Removes the need for defensive `instanceof` checks in client code.
+Guarantees reliable polymorphism so OCP extensions work safely without breaking callers.
 
 ---
 
-## 4. Interface Segregation Principle (ISP)
+4. Interface Segregation Principle (ISP)
 
 "I" stands for Interface Segregation Principle (ISP).
 
-### Core Concept
+Core Concept
 
 Clients should not be forced to depend on interfaces—or implement methods—that they do not use. Large, monolithic ("fat") interfaces should be split into smaller, role-specific interfaces so that implementing classes only depend on the exact methods relevant to their behavior.
 
-### Why ISP Is Necessary and Problems Without ISP
+Why ISP Is Necessary and Problems Without ISP
 
 It is completely possible to write working code with large interfaces, especially in small projects or early prototypes. However, as interfaces grow to cover every possible consumer need, problems emerge:
 
- Forced Empty or Throwing Implementations: Classes are forced to implement methods they do not need, often leaving empty method bodies, returning dummy/null values, or throwing `UnsupportedOperationException`.
- Unnecessary Recompilation and Ripple Changes: Adding or changing a method on a large interface for one client forces every implementing class—even unrelated ones—to change or recompile.
- Unclear Contracts and Misleading APIs: A class implementing a bloated interface advertises capabilities it does not truly support, confusing callers and hiding actual requirements.
- Harder Unit Testing: Mocking or stubbing a huge interface requires setting up irrelevant methods unrelated to the behavior under test.
+Forced Empty or Throwing Implementations: Classes are forced to implement methods they do not need, often leaving empty method bodies, returning dummy/null values, or throwing `UnsupportedOperationException`.
+Unnecessary Recompilation and Ripple Changes: Adding or changing a method on a large interface for one client forces every implementing class—even unrelated ones—to change or recompile.
+Unclear Contracts and Misleading APIs: A class implementing a bloated interface advertises capabilities it does not truly support, confusing callers and hiding actual requirements.
+Harder Unit Testing: Mocking or stubbing a huge interface requires setting up irrelevant methods unrelated to the behavior under test.
 
-### Identifying ISP Violations and When to Apply ISP
+Identifying ISP Violations and When to Apply ISP
 
 You can spot an ISP violation when:
 
- An interface has many methods grouped by different client roles rather than a single coherent capability (for example, a `Worker` interface containing `work()`, `eat()`, `sleep()`, and `attendMeeting()`).
- Implementing classes contain blank methods, `TODO` comments, or `throw new UnsupportedOperationException(...)` inside overridden interface methods.
- A client only calls two methods out of ten defined on an interface it depends on.
+An interface has many methods grouped by different client roles rather than a single coherent capability (for example, a `Worker` interface containing `work()`, `eat()`, `sleep()`, and `attendMeeting()`).
+Implementing classes contain blank methods, `TODO` comments, or `throw new UnsupportedOperationException(...)` inside overridden interface methods.
+A client only calls two methods out of ten defined on an interface it depends on.
 
 Apply ISP whenever you design or evolve public interfaces or abstract contracts across multiple consumers or implementations. If a single interface serves distinct client roles or forces partial implementations, segregate it into focused, fine-grained interfaces.
 
-### Implementing ISP
+Implementing ISP
 
 Break a large interface into smaller, focused capability interfaces, and let each class implement only the interfaces that match its actual behavior:
 
@@ -299,55 +296,52 @@ public class RobotWorker implements Workable {
 
 ```
 
-### Advantages and Disadvantages of ISP
+Advantages and Disadvantages of ISP
 
- Advantages:
- Cleaner Implementations: Classes only implement methods that make sense for them, eliminating dummy or exception-throwing stubs.
- Reduced Coupling and Churn: Changes to one role-specific interface do not force unrelated classes to change.
- Higher Cohesion and Clarity: Small interfaces are easier to read, understand, mock in tests, and compose flexibly.
+Advantages:
+Cleaner Implementations: Classes only implement methods that make sense for them, eliminating dummy or exception-throwing stubs.
+Reduced Coupling and Churn: Changes to one role-specific interface do not force unrelated classes to change.
+Higher Cohesion and Clarity: Small interfaces are easier to read, understand, mock in tests, and compose flexibly.
 
+Disadvantages:
+More Interfaces to Manage: Splitting interfaces increases the total number of interface types in the codebase, which can feel verbose if overdone on tiny or single-use contracts.
+Over-Fragmentation Risk: Creating dozens of one-method interfaces when all consumers naturally use the full set together can add unnecessary clutter.
 
- Disadvantages:
- More Interfaces to Manage: Splitting interfaces increases the total number of interface types in the codebase, which can feel verbose if overdone on tiny or single-use contracts.
- Over-Fragmentation Risk: Creating dozens of one-method interfaces when all consumers naturally use the full set together can add unnecessary clutter.
+Difference Between SRP and ISP
 
-
-
-### Difference Between SRP and ISP
-
- SRP applies primarily to classes and modules, ensuring each class has a single responsibility and one reason to change.
- ISP applies specifically to interfaces (contracts) from the client's perspective, ensuring clients are not forced to depend on methods they do not use. A class can follow SRP while still implementing a bloated interface if the interface itself was not split.
+SRP applies primarily to classes and modules, ensuring each class has a single responsibility and one reason to change.
+ISP applies specifically to interfaces (contracts) from the client's perspective, ensuring clients are not forced to depend on methods they do not use. A class can follow SRP while still implementing a bloated interface if the interface itself was not split.
 
 ---
 
-## 5. Dependency Inversion Principle (DIP)
+5. Dependency Inversion Principle (DIP)
 
 "D" stands for Dependency Inversion Principle (DIP).
 
-### Core Concept
+Core Concept
 
 High-level modules (core business logic and policy) should not depend directly on low-level modules (concrete implementation details like database drivers, HTTP clients, file systems, or message queues); both should depend on abstractions (interfaces or abstract classes). Furthermore, abstractions should not depend on low-level details—details should depend on abstractions.
 
-### Why DIP Is Necessary and Problems Without DIP
+Why DIP Is Necessary and Problems Without DIP
 
 Without DIP, business logic directly instantiates or references concrete low-level classes (such as `new MySqlOrderRepository()` or `new SmtpEmailSender()`). While straightforward at first, tight coupling creates severe friction as systems scale:
 
- Rigid Business Logic: Swapping databases, switching third-party payment or notification providers, or changing storage engines requires modifying core business classes.
- Fragile Changes: Low-level infrastructure changes or library upgrades can break high-level domain workflows.
- Difficult Unit Testing: Testing business rules forces real database connections, network calls, or file writes unless you alter the class design.
- Inverted Dependency Direction: Policy (high-level rules) ends up dictated by implementation details (low-level tools) rather than domain needs driving the contracts.
+Rigid Business Logic: Swapping databases, switching third-party payment or notification providers, or changing storage engines requires modifying core business classes.
+Fragile Changes: Low-level infrastructure changes or library upgrades can break high-level domain workflows.
+Difficult Unit Testing: Testing business rules forces real database connections, network calls, or file writes unless you alter the class design.
+Inverted Dependency Direction: Policy (high-level rules) ends up dictated by implementation details (low-level tools) rather than domain needs driving the contracts.
 
-### Identifying DIP Violations and When to Apply DIP
+Identifying DIP Violations and When to Apply DIP
 
 You can spot a DIP violation when:
 
- High-level service or domain classes instantiate low-level dependencies directly with `new` or import concrete infrastructure/framework classes.
- Changing an external integration (like moving from a local file logger to a cloud logging service) requires editing core business logic.
- Unit tests for business logic cannot run quickly and deterministically without external resources.
+High-level service or domain classes instantiate low-level dependencies directly with `new` or import concrete infrastructure/framework classes.
+Changing an external integration (like moving from a local file logger to a cloud logging service) requires editing core business logic.
+Unit tests for business logic cannot run quickly and deterministically without external resources.
 
 Apply DIP at architectural boundaries between high-level business/application logic and low-level infrastructure or external integrations. Avoid over-abstracting internal data structures or trivial value objects where there is no boundary or variation.
 
-### Implementing DIP
+Implementing DIP
 
 Define an abstraction owned by or aligned with the high-level module, have low-level modules implement that abstraction, and inject the dependency (typically via constructor injection):
 
@@ -389,22 +383,19 @@ public class OrderService {
 
 ```
 
-### Advantages and Disadvantages of DIP
+Advantages and Disadvantages of DIP
 
- Advantages:
- Decoupled Core Logic: High-level business rules remain isolated from infrastructure and third-party changes.
- Easy Swapability and Extensibility: New implementations (e.g., a new database or notification channel) can be plugged in without rewriting business workflows.
- Straightforward Testing: High-level classes can be tested easily by passing fake, stub, or mock implementations of the abstraction.
+Advantages:
+Decoupled Core Logic: High-level business rules remain isolated from infrastructure and third-party changes.
+Easy Swapability and Extensibility: New implementations (e.g., a new database or notification channel) can be plugged in without rewriting business workflows.
+Straightforward Testing: High-level classes can be tested easily by passing fake, stub, or mock implementations of the abstraction.
 
+Disadvantages:
+Extra Indirection and Wiring: Introducing interfaces and dependency injection requires more classes and setup/configuration code.
+Premature Abstraction Cost: Wrapping every minor class in an interface when only one implementation will ever exist adds boilerplate without improving flexibility.
 
- Disadvantages:
- Extra Indirection and Wiring: Introducing interfaces and dependency injection requires more classes and setup/configuration code.
- Premature Abstraction Cost: Wrapping every minor class in an interface when only one implementation will ever exist adds boilerplate without improving flexibility.
+How DIP Differs from Dependency Injection (DI) and OCP
 
-
-
-### How DIP Differs from Dependency Injection (DI) and OCP
-
- DIP is a design principle stating that high-level modules and low-level details should depend on abstractions, inverting the traditional dependency direction.
- Dependency Injection (DI) is a technique/pattern (such as constructor injection or a DI container) used to supply those abstractions to a class from the outside.
- OCP focuses on extending behavior without modifying existing code, whereas DIP focuses on decoupling high-level policy from low-level implementation details through abstractions.
+DIP is a design principle stating that high-level modules and low-level details should depend on abstractions, inverting the traditional dependency direction.
+Dependency Injection (DI) is a technique/pattern (such as constructor injection or a DI container) used to supply those abstractions to a class from the outside.
+OCP focuses on extending behavior without modifying existing code, whereas DIP focuses on decoupling high-level policy from low-level implementation details through abstractions.
