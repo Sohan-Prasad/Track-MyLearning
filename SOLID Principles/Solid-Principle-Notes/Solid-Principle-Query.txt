@@ -1,0 +1,67 @@
+
+1. What does the SOLID principle mean?
+2. Why do we need to follow SOLID principles?
+3. Can we develop an application without following SOLID principles? What problems might arise?
+4. What types of problems do SOLID principles solve in software development?
+5. Is it necessary to follow all five SOLID principles in every application?
+
+
+
+Single Responsibility Principle (SRP)
+==========================================
+6. What is the Single Responsibility Principle, and why was it introduced?
+7. What problems existed before implementing SRP?
+8. What does the statement "A class should have only one reason to change" actually mean?
+9. If a class is responsible for a particular entity, will adding different functionalities violate SRP?
+10. How do we identify whether a class has multiple responsibilities?
+11. How do we implement SRP in an existing application?
+12. What are the advantages and disadvantages of following SRP?
+
+
+Open/Closed Principle (OCP)
+========================================
+13. What is the Open/Closed Principle, and why was it introduced?
+14. What problems occur when we continuously modify existing classes to introduce new functionalities?
+15. What does "Open for extension but closed for modification" actually mean?
+16. How do we identify whether OCP should be applied to a particular scenario?
+17. How can we implement OCP using abstraction, interfaces and polymorphism?
+18. What are the advantages and disadvantages of following OCP?
+19. What is the difference between SRP and OCP?
+
+
+4. Liskov Substitution Principle (LSP)
+=========================================
+20. What is the Liskov Substitution Principle, and why was it introduced?
+21. What problems existed before implementing LSP?
+22. What does it mean when we say a child class should be replaceable by its parent class?
+23. Can a program compile successfully but still violate LSP at runtime?
+24. How do we identify whether inheritance is violating LSP?
+25. Can we follow SRP and OCP but still violate LSP?
+26. How do we implement LSP correctly using inheritance and polymorphism?
+27. What is the difference between a valid inheritance relationship and an invalid inheritance relationship?
+
+
+5. Interface Segregation Principle (ISP)
+============================================
+28. What is the Interface Segregation Principle, and why was it introduced?
+29. What is a Fat Interface, and what problems does it create?
+30. What happens when a class is forced to implement methods that it doesn't need?
+31. How do we identify when an interface should be divided into smaller interfaces?
+32. How do we implement ISP using multiple interfaces?
+33. Can creating too many small interfaces also become a problem?
+34. What are the advantages and disadvantages of following ISP?
+35. What is the difference between ISP and SRP?
+
+
+6. Dependency Inversion Principle (DIP)
+==========================================
+36. What is the Dependency Inversion Principle, and why was it introduced?
+37. What are high-level and low-level modules?
+38. What is a dependency between two classes?
+39. What is the difference between tight coupling and loose coupling?
+40. What happens when one class directly creates an object of another class using the new keyword?
+41. What does "Depend on abstractions, not on concretions" actually mean?
+42. How do interfaces and abstract classes help us implement DIP?
+43. Does using an interface automatically mean that we are following DIP?
+44. How do we identify whether a class violates DIP?
+45. What are the advantages and disadvantages of following DIP?
