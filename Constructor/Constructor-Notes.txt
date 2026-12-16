@@ -34,3 +34,7 @@ Parameterized Constructor:
 Copy Constructor:
 - A constructor which accepts an object of the same class as its parameter is called a Copy Constructor.
 - It is used to duplicate an existing object's state into a newly created object without altering the original.
+-A copy constructor allocates a brand-new, separate memory block on the heap for the new object so that s1 and s2 point to different memory addresses.
+
+Shallow Copy: Copies primitive values directly and copies reference addresses of nested objects, causing both the original and copied objects to share the exact same underlying reference on the heap.
+Deep Copy: Creates entirely new instances for all nested mutable reference objects during the copy process, ensuring complete memory isolation between the original and copied objects.
