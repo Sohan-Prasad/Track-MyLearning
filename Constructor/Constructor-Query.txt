@@ -1,0 +1,11 @@
+1. what is mean by Constructor?
+2. when was the constructor were introduced?
+3. why constructor name is, same like class name?
+4. why constructor don't uses "constructor" keyword like JavaScript in Java? 
+5. In how many way's we can create a constructor?
+6. what is mean by default, parameterised, no-args constructor?
+7. Difference between the default and no-args constructor?
+8. Can a constructor can override and overload?
+9. what are the rules should we follow while creating constructor?
+10.what is mean by constructor chaining?
+11.what is mean by copy constructor?
