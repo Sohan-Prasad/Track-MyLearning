@@ -1,4 +1,6 @@
 
+1. SOLID Fundamentals
+=======================================
 1. What does the SOLID principle mean?
 2. Why do we need to follow SOLID principles?
 3. Can we develop an application without following SOLID principles? What problems might arise?
@@ -7,7 +9,7 @@
 
 
 
-Single Responsibility Principle (SRP)
+2. Single Responsibility Principle (SRP)
 ==========================================
 6. What is the Single Responsibility Principle, and why was it introduced?
 7. What problems existed before implementing SRP?
@@ -18,7 +20,7 @@ Single Responsibility Principle (SRP)
 12. What are the advantages and disadvantages of following SRP?
 
 
-Open/Closed Principle (OCP)
+3. Open/Closed Principle (OCP)
 ========================================
 13. What is the Open/Closed Principle, and why was it introduced?
 14. What problems occur when we continuously modify existing classes to introduce new functionalities?
