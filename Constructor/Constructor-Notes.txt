@@ -1,0 +1,36 @@
+
+
+Constructor:
+- It is used to initialize the object state.
+- Constructor must be created with the exact same class name and no return type (not even void).
+- ex: class Student{
+	//constructor
+        public Student(){}
+      }
+- Even if we do not create a constructor in your class, the Java compiler implicitly creates a default no-arg constructor behind the scenes.
+- Constructors support public, protected, default (package-private), and private access modifiers.
+- Constructors cannot be static, final, abstract, or synchronized.
+- In a constructor body, super() or this() must always be the first statement, after which you can add any other statement. You cannot use both this() and super() in the same constructor.
+- Constructors can be overloaded, but cannot be overridden because they belong strictly to the class and are not inherited.
+- We can use this() to call another constructor within the same class to avoid code duplication.
+- Without constructors (either default or explicit), we cannot instantiate or connect a class.
+- Implicitly, every class is a child of the Object class, so every constructor implicitly or explicitly invokes super() as its first line.
+- Instance Initializer Blocks: { ... } blocks run automatically right after super() before the constructor body statements execute.
+
+Types of Constructor:
+
+Default constructor:
+- A default constructor is not created by the programmer; by default, Java implicitly provides a constructor without any parameters and with an empty body if no other constructor exists.
+- If we create any parameterized constructor, the compiler's default constructor is no longer provided, and we can no longer create an object using the implicit default constructor unless we write it explicitly.
+
+No-args Constructor:
+- If the default constructor is disabled because a parameterized constructor was created, and we still want to create an object with no parameters, a no-args constructor must be created manually.
+- Unlike the compiler's default constructor, a no-args constructor can have a custom body (e.g., initializing default values).
+
+Parameterized Constructor:
+- A constructor which accepts any number of parameters is called a Parameterized Constructor.
+- While creating an object, depending on the parameters passed, the matching constructor is selected and the object is created (Constructor Overloading).
+
+Copy Constructor:
+- A constructor which accepts an object of the same class as its parameter is called a Copy Constructor.
+- It is used to duplicate an existing object's state into a newly created object without altering the original.
