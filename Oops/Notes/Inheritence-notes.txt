@@ -1,0 +1,163 @@
+INHERITANCE:
+
+1. Inheritance is one of the main pillars of Object-Oriented Programming (OOP).
+2. It is a concept that allows one class to acquire the properties (variables) and behaviours (methods) of another class.
+3. It helps to reuse existing code instead of rewriting the same code in multiple classes.
+4. Inheritance helps to achieve code reusability, reduce code duplication, and establish a relationship between classes.
+5. In Java, inheritance is implemented using the 'extends' keyword.
+
+Syntax:
+    class Parent {
+        // Variables and methods
+    }
+
+    class Child extends Parent {
+        // Additional variables and methods
+    }
+
+
+TYPES OF INHERITANCE:
+
+There are five commonly discussed types of inheritance:
+
+1. Single-Level Inheritance
+2. Multi-Level Inheritance
+3. Hierarchical Inheritance
+4. Multiple Inheritance
+5. Hybrid Inheritance
+
+
+1. SINGLE-LEVEL INHERITANCE:
+- Single-level inheritance describes a relationship where one child class inherits the properties and behaviours of only one parent class.
+- There is only one level of inheritance between the parent and child classes.
+- It helps the child class reuse the existing functionality of its parent class.
+
+Example:
+
+    class Employee {
+        void work() {
+            System.out.println("Employee is working");
+        }
+    }
+
+    class Manager extends Employee {
+        void manage() {
+            System.out.println("Manager is managing");
+        }
+    }
+
+
+
+2. MULTI-LEVEL INHERITANCE:
+
+- Multi-level inheritance describes a relationship where a class inherits from another child class, which itself inherits from another parent class.
+- In this type, inheritance takes place through multiple levels.
+- A child class can indirectly acquire the accessible properties and behaviours of its grandparent class.
+- It helps to extend existing functionality level by level.
+
+Example:
+
+    class Employee {
+        void work() {
+            System.out.println("Employee is working");
+        }
+    }
+
+    class Manager extends Employee {
+        void manage() {
+            System.out.println("Manager is managing");
+        }
+    }
+
+    class Director extends Manager {
+        void direct() {
+            System.out.println("Director is directing");
+        }
+    }
+
+
+3. HIERARCHICAL INHERITANCE:
+- Hierarchical inheritance describes a relationship where multiple child classes inherit from the same parent class.
+- A single parent class provides its common properties and behaviours to multiple child classes.
+- Each child class can also have its own additional properties and behaviours.
+- It helps to reuse common functionality across different classes.
+
+Example:
+
+    class Employee {
+        void work() {
+            System.out.println("Employee is working");
+        }
+    }
+
+    class Developer extends Employee {
+        void develop() {
+            System.out.println("Developer writes code");
+        }
+    }
+
+    class Tester extends Employee {
+        void test() {
+            System.out.println("Tester tests applications");
+        }
+    }
+
+
+
+
+4. MULTIPLE INHERITANCE:
+- Multiple inheritance describes a relationship where one child class inherits properties and behaviours from more than one parent class.
+- It allows a class to acquire functionality from multiple parent classes.
+- Java does not support multiple inheritance through classes because it can create ambiguity when multiple parent classes contain methods with the same signature.
+- However, Java supports multiple inheritance through interfaces using the 'implements' keyword.
+
+Example (Using Interfaces):
+
+    interface Camera {
+        void takePhoto();
+    }
+
+    interface MusicPlayer {
+        void playMusic();
+    }
+
+    class Smartphone implements Camera, MusicPlayer {
+        public void takePhoto() {
+            System.out.println("Taking a photo");
+        }
+
+        public void playMusic() {
+            System.out.println("Playing music");
+        }
+    }
+
+5. HYBRID INHERITANCE:
+- Hybrid inheritance describes a combination of two or more types of inheritance.
+- It combines inheritance structures such as single-level, multi-level, and hierarchical inheritance.
+- It helps to represent complex relationships between different classes.
+- Java does not support hybrid inheritance directly through classes when the structure involves multiple inheritance.
+- However, hybrid inheritance can be achieved using a combination of classes and interfaces.
+
+Example (Using Classes and Interfaces):
+
+    interface Developer {
+        void develop();
+    }
+
+    class Employee {
+        void work() {
+            System.out.println("Employee is working");
+        }
+    }
+
+    class Manager extends Employee {
+        void manage() {
+            System.out.println("Manager is managing");
+        }
+    }
+
+    class TeamLead extends Manager implements Developer {
+        public void develop() {
+            System.out.println("Team Lead is developing");
+        }
+    }

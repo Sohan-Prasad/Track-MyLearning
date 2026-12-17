@@ -1,0 +1,17 @@
+1. what is mean by inheritance?
+2. why should we use inheritance?
+3. what was the case, before the concept of inheritance?
+4. when to apply inheritance concept?
+5. How inheritance connects the classes?
+6. can we inherit the multiple classes at the same time? if not, explain?
+7. what is mean constructor and method ambiguity?
+8. List the types of Inheritance?
+9. what is mean by single level inheritance?
+10.what is multilevel inheritance?
+11.what is hybrid inheritance?
+12.what is  Hierarchical Inheritance?
+13.what is  multiple Inheritance?
+14.does java supports multiple inheritance? if not, explain?
+15.how we can implement multiple inheritance in java?
+
+
