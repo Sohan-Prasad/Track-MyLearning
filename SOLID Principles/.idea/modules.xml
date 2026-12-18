@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/DependencyInversionPrinciple/DependencyInversion.iml" filepath="$PROJECT_DIR$/DependencyInversionPrinciple/DependencyInversion.iml" />
+      <module fileurl="file://$PROJECT_DIR$/InterfaceSegregationPrinciple/InterfaceSegregationPrinciple.iml" filepath="$PROJECT_DIR$/InterfaceSegregationPrinciple/InterfaceSegregationPrinciple.iml" />
+      <module fileurl="file://$PROJECT_DIR$/LiskovSubstitutionPrinciple/LiskovSubstitutionPrinciple.iml" filepath="$PROJECT_DIR$/LiskovSubstitutionPrinciple/LiskovSubstitutionPrinciple.iml" />
+      <module fileurl="file://$PROJECT_DIR$/OpenToExtendAndCloseToUpdate/OpenToExtendAndCloseToUpdate.iml" filepath="$PROJECT_DIR$/OpenToExtendAndCloseToUpdate/OpenToExtendAndCloseToUpdate.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/SOLID Principles.iml" filepath="$PROJECT_DIR$/.idea/SOLID Principles.iml" />
+      <module fileurl="file://$PROJECT_DIR$/SingleResponsibilityPrinciple/SingleResponsibility.iml" filepath="$PROJECT_DIR$/SingleResponsibilityPrinciple/SingleResponsibility.iml" />
+    </modules>
+  </component>
+</project>
