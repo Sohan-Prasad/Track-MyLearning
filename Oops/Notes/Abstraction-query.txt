@@ -1,0 +1,40 @@
+1. What is meant by Abstraction?
+2. Why should we learn Abstraction?
+3. What problems does Abstraction solve?
+4. How do we decide when to apply Abstraction?
+5. What problems can arise when we don't apply Abstraction?
+6. What are the different types of Abstraction?
+7. What is the difference between Abstraction and Encapsulation?
+8. Can we achieve Abstraction without using the abstract keyword?
+9. What is an Abstract Class and why do we need it?
+10. Why can't we create an object of an Abstract Class, even though it has a constructor?
+11. Can an Abstract Class contain both abstract and non-abstract methods?
+12. Can an Abstract Class exist without abstract methods?
+13. Can an Abstract Class contain constructors, variables, static and final methods?
+14. Can an Abstract Class extend another Abstract Class and implement multiple Interfaces?
+15. What happens if a child class doesn't implement all abstract methods of its parent?
+16. Can we create a reference variable of an Abstract Class?
+17. What is an Interface and why do we need it?
+18. What problems does an Interface solve?
+19. How does an Interface achieve Abstraction?
+20. Can we create an object or reference variable of an Interface?
+21. Can an Interface contain variables and constructors?
+22. Can an Interface extend multiple Interfaces?
+23. Can a class implement multiple Interfaces?
+24. What is the difference between an Abstract Class and an Interface?
+25. How do we decide when to use an Interface and when to use an Abstract Class?
+26. Are all methods inside an Interface implicitly abstract? Is using the abstract keyword mandatory?
+27. What happens if we don't specify abstract for an Interface method?
+28. Are Interface variables implicitly public static final? Why?
+29. Can an Interface contain public, private, protected, and default access methods?
+30. Why are protected methods and instance variables not allowed inside an Interface?
+31. Can we modify Interface variables after initialization?
+32. Can an Interface contain private methods? Can we override or access them outside the Interface?
+33. Can an Interface contain static and final methods? Can we override them?
+34. What features were introduced in Interfaces in Java 8 and Java 9?
+35. Why were default and static methods introduced in Java 8? What problems did they solve?
+36. Why were private methods introduced in Java 9? What problems did they solve?
+37. What is a Functional Interface? Why do we need @FunctionalInterface?
+38. What happens when two Interfaces contain default methods with the same signature?
+39. List the types of Interface?
+40. How do Interfaces help achieve loose coupling, Dependency Inversion, and easier testing in real-time projects?

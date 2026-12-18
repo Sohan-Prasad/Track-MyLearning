@@ -1,0 +1,217 @@
+
+ABSTRACTION:
+
+1. Abstraction is one of the main pillars of Object-Oriented Programming (OOP).
+2. It is a concept of hiding implementation details and exposing only essential functionality to the user.
+3. It focuses on WHAT an object does rather than HOW it performs that operation.
+4. It helps to reduce complexity, achieve loose coupling, and improve maintainability.
+5. In Java, abstraction is commonly achieved using Abstract Classes and Interfaces.
+
+Example:
+- In a payment application, users can make payments without knowing the internal payment processing logic.
+
+
+ABSTRACT CLASS:
+
+1. An Abstract Class is a class declared using the 'abstract' keyword.
+2. It can contain both abstract methods (without implementation) and concrete methods (with implementation).
+3. It is used when multiple related classes share common properties and behaviours.
+4. It supports code reusability by providing common implementation to child classes.
+5. We cannot directly create an object of an Abstract Class, but we can create its reference variable.
+
+Syntax:
+
+    abstract class Payment {
+
+        abstract void makePayment();
+
+        void validatePayment() {
+            System.out.println("Validating payment");
+        }
+    }
+
+    class UpiPayment extends Payment {
+
+        void makePayment() {
+            System.out.println("Processing UPI payment");
+        }
+    }
+
+
+IMPORTANT RULES OF ABSTRACT CLASS:
+
+- Can contain constructors, variables, static methods and final methods.
+- Can contain both abstract and concrete methods.
+- Can exist without abstract methods.
+- Can extend another class and implement multiple Interfaces.
+- Cannot be declared as final.
+- Abstract methods cannot be private, static or final.
+- If a child class does not implement all abstract methods, it must also be declared abstract.
+- Its constructor executes when a child class object is created.
+
+
+INTERFACE:
+
+1. An Interface is a reference type in Java used to define a contract that implementing classes must follow.
+2. It specifies WHAT functionality should be available without defining how that functionality must be implemented.
+3. It helps achieve abstraction, loose coupling and multiple inheritance of type.
+4. A class uses the 'implements' keyword to implement an Interface.
+5. An Interface cannot be instantiated directly, but its reference can hold an implementing class object.
+
+Syntax:
+
+    interface Payment {
+        void makePayment();
+    }
+
+    class UpiPayment implements Payment {
+
+        public void makePayment() {
+            System.out.println("Processing UPI payment");
+        }
+    }
+
+
+IMPORTANT RULES OF INTERFACE:
+
+- Interface methods without a body are implicitly public and abstract.
+- Interface variables are implicitly public, static and final.
+- Cannot contain constructors or instance variables.
+- Can contain abstract, default, static and private methods.
+- Cannot contain protected methods.
+- A class can implement multiple Interfaces.
+- An Interface can extend multiple Interfaces.
+- An Interface can contain nested classes and Interfaces.
+- A class implementing an Interface must implement all inherited abstract methods unless it is abstract.
+
+
+INTERFACE METHODS – JAVA 8 AND ABOVE:
+
+JAVA 8:
+- Default Methods: Allow Interfaces to provide method implementations without forcing existing implementing classes to override them.
+- Static Methods: Allow utility methods to be defined and accessed directly using the Interface name.
+- Functional Interfaces: Support lambda expressions through an Interface containing exactly one abstract method.
+
+JAVA 9:
+- Private Methods: Allow common implementation logic to be reused within Interface methods.
+- Private Static Methods: Allow shared utility logic between static methods inside an Interface.
+
+JAVA 17:
+- Sealed Interfaces: Restrict which classes or Interfaces are allowed to implement or extend an Interface.
+
+
+DEFAULT METHOD:
+
+- Declared using the 'default' keyword.
+- Contains a method implementation inside an Interface.
+- Can be overridden by implementing classes.
+- Introduced in Java 8 to support backward compatibility when adding new methods to existing Interfaces.
+
+STATIC METHOD:
+
+- Declared using the 'static' keyword.
+- Belongs to the Interface rather than implementing class objects.
+- Accessed using the Interface name.
+- Cannot be overridden by implementing classes.
+
+PRIVATE METHOD:
+
+- Introduced in Java 9.
+- Used to avoid duplicate implementation logic inside an Interface.
+- Can be accessed only within the declaring Interface.
+- Cannot be overridden by implementing classes.
+
+FUNCTIONAL INTERFACE:
+
+- An Interface containing exactly one abstract method.
+- Can contain multiple default, static and private methods.
+- Supports lambda expressions and method references.
+- The '@FunctionalInterface' annotation is optional but helps the compiler verify the contract.
+
+Example:
+
+    @FunctionalInterface
+    interface Payment {
+        void makePayment();
+    }
+
+    Payment payment = () ->
+        System.out.println("Payment completed");
+
+
+ABSTRACT CLASS VS INTERFACE:
+
+Abstract Class:
+- Can contain constructors and instance variables.
+- Can contain abstract and concrete methods.
+- Supports single class inheritance.
+- Useful for sharing common state and implementation.
+
+Interface:
+- Cannot contain constructors or instance variables.
+- Can contain abstract, default, static and private methods.
+- Supports multiple inheritance of type.
+- Useful for defining common contracts.
+
+
+WHEN TO USE ABSTRACT CLASS AND INTERFACE:
+
+Abstract Class:
+- When related classes share common properties and behaviours.
+- When common implementation and constructors are required.
+
+Interface:
+- When different classes need to follow the same contract.
+- When multiple implementations and loose coupling are required.
+
+
+LOOSE COUPLING USING INTERFACE:
+
+- Loose coupling means reducing direct dependency between classes.
+- Instead of depending on a concrete implementation, a class depends on an Interface.
+- Different implementations can be replaced without modifying the calling class.
+- It improves flexibility, testing and maintainability.
+
+Example:
+
+    interface PaymentGateway {
+        void processPayment();
+    }
+
+    class Razorpay implements PaymentGateway {
+        public void processPayment() {
+            System.out.println("Razorpay payment");
+        }
+    }
+
+    class Upi implements PaymentGateway {
+        public void processPayment() {
+            System.out.println("UPI payment");
+        }
+    }
+
+    class PaymentService {
+
+        private PaymentGateway gateway;
+
+        PaymentService(PaymentGateway gateway) {
+            this.gateway = gateway;
+        }
+
+        void pay() {
+            gateway.processPayment();
+        }
+    }
+
+
+ABSTRACTION VS ENCAPSULATION:
+
+Abstraction:
+- Hides implementation details.
+- Focuses on WHAT an object does.
+- Achieved using Abstract Classes, Interfaces and other design techniques.
+
+Encapsulation:
+- Binds data and methods into a single unit.
+- Restricts direct access to internal data.
+- Achieved using classes and access modifiers.
