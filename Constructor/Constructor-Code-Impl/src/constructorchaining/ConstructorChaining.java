@@ -1,4 +1,4 @@
-package constructorChaining;
+package constructorchaining;
 
 import entities.Student;
 

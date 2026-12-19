@@ -1,6 +1,6 @@
-import constructorChaining.ConstructorChaining;
-import constructorCopyMechanism.DeepCopy;
-import constructorCopyMechanism.ShallowCopy;
+import constructorchaining.ConstructorChaining;
+import constructorcopymechanism.DeepCopy;
+import constructorcopymechanism.ShallowCopy;
 
 public class Main {
     public static void main(String[] args) throws CloneNotSupportedException {

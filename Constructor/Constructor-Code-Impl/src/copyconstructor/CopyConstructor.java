@@ -1,4 +1,4 @@
-package copyConstructor;
+package copyconstructor;
 
 import entities.Student;
 
