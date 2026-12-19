@@ -1,0 +1,223 @@
+
+ENCAPSULATION:
+
+1. Encapsulation is one of the main pillars of Object-Oriented Programming (OOP).
+2. It is a concept of wrapping data (variables) and the methods (behaviours) that operate on that data into a single unit called a class.
+3. It helps to protect the data from direct and unwanted access by restricting access to variables and providing controlled access through methods.
+4. Encapsulation helps to achieve data hiding, data security, data integrity, and maintainability.
+5. In Java, encapsulation is achieved using access modifiers, especially the 'private' keyword, along with public methods.
+
+Syntax:
+
+    class Employee {
+
+        private String name;
+        private double salary;
+
+        public void setName(String name) {
+            this.name = name;
+        }
+
+        public String getName() {
+            return name;
+        }
+    }
+
+
+DATA HIDING:
+
+- Data hiding is the process of restricting direct access to the internal data of a class.
+- It prevents external classes from directly accessing or modifying the variables.
+- In Java, data hiding is mainly achieved using the 'private' access modifier.
+- Data hiding is an important part of encapsulation, but both concepts are not exactly the same.
+
+
+HOW TO ACHIEVE ENCAPSULATION:
+
+- Declare the instance variables as private.
+- Provide public getter and setter methods whenever access is required.
+- Apply validation inside setter methods before modifying the variables.
+- Allow external classes to access or modify data only through controlled methods.
+- Avoid providing unnecessary access to internal data.
+
+
+Example:
+
+    class Employee {
+
+        private String name;
+        private double salary;
+
+        public void setName(String name) {
+            this.name = name;
+        }
+
+        public String getName() {
+            return name;
+        }
+
+        public void setSalary(double salary) {
+            if (salary > 0) {
+                this.salary = salary;
+            }
+        }
+
+        public double getSalary() {
+            return salary;
+        }
+    }
+
+
+WHY SHOULD WE DECLARE VARIABLES AS PRIVATE?
+
+- Private variables cannot be accessed directly outside their own class.
+- They prevent external classes from modifying data without following business rules.
+- They provide better control over how data is accessed and modified.
+- They help maintain data integrity and prevent invalid data from being stored.
+
+
+GETTERS AND SETTERS:
+
+- Getter methods are used to retrieve the values of private variables.
+- Setter methods are used to modify the values of private variables.
+- Getter methods usually return the variable value.
+- Setter methods usually accept a value as a parameter and assign it to the variable.
+- We can apply validation inside setter methods before assigning values.
+- Encapsulation does not always require getters and setters. We can provide specific business methods to control access to the data.
+
+
+Example:
+
+    class Student {
+
+        private int age;
+
+        public void setAge(int age) {
+            if (age > 0 && age <= 100) {
+                this.age = age;
+            }
+        }
+
+        public int getAge() {
+            return age;
+        }
+    }
+
+
+ACCESS MODIFIERS AND ENCAPSULATION:
+
+- A normal Java class containing variables and methods together is not necessarily an encapsulated class.
+- A class with private variables and controlled access methods is generally considered an encapsulated class.
+- Protected variables restrict access to the same package and subclasses.
+- Default variables restrict access to the same package.
+- However, protected and default variables do not provide the same level of data hiding as private variables.
+- Therefore, declaring instance variables as private is the recommended approach for achieving encapsulation.
+
+
+TYPES OF ENCAPSULATION BASED ON ACCESS:
+
+1. READ-ONLY ENCAPSULATION:
+
+- Read-only encapsulation allows external classes to retrieve the value of a private variable but does not allow them to modify it through setter methods.
+- It can be achieved by providing only getter methods.
+- It is useful when data should be accessible but should not be modified externally.
+
+Example:
+
+    class Employee {
+
+        private String employeeId = "EMP101";
+
+        public String getEmployeeId() {
+            return employeeId;
+        }
+    }
+
+
+2. WRITE-ONLY ENCAPSULATION:
+
+- Write-only encapsulation allows external classes to modify a private variable but does not allow them to retrieve its value through getter methods.
+- It can be achieved by providing only setter methods.
+- It is useful when sensitive information should not be exposed through a getter method.
+
+Example:
+
+    class User {
+
+        private String password;
+
+        public void setPassword(String password) {
+            this.password = password;
+        }
+    }
+
+
+ENCAPSULATION USING CONSTRUCTORS:
+
+- Encapsulation can also be achieved without setter methods.
+- We can initialize private variables through constructors.
+- If we do not provide setter methods, external classes cannot modify those variables through setters after object creation.
+- This approach is useful when values should be initialized only once.
+
+Example:
+
+    class Employee {
+
+        private final int employeeId;
+
+        Employee(int employeeId) {
+            this.employeeId = employeeId;
+        }
+
+        public int getEmployeeId() {
+            return employeeId;
+        }
+    }
+
+
+ENCAPSULATION AND INHERITANCE:
+
+- Encapsulation can also be maintained when inheritance is involved.
+- Private variables of a parent class cannot be directly accessed inside its child class.
+- However, the child class can access or modify those variables through accessible public or protected methods provided by the parent class.
+- This helps protect the parent class's internal data even when other classes inherit from it.
+
+Example:
+
+    class BankAccount {
+
+        private double balance = 5000;
+
+        public double getBalance() {
+            return balance;
+        }
+
+        protected void deposit(double amount) {
+            if (amount > 0) {
+                balance += amount;
+            }
+        }
+    }
+
+    class SavingsAccount extends BankAccount {
+
+        void addMoney(double amount) {
+            deposit(amount);
+        }
+    }
+
+
+DIFFERENCE BETWEEN ENCAPSULATION AND ABSTRACTION:
+
+Encapsulation:
+- It focuses on protecting data.
+- It restricts direct access to variables.
+- It is achieved using access modifiers and controlled methods.
+- Example: Private account balance with deposit and withdraw methods.
+
+Abstraction:
+- It focuses on hiding implementation details.
+- It hides unnecessary implementation complexity.
+- It is achieved using abstract classes and interfaces.
+- Example: Payment interface exposing a pay() method without exposing payment implementation.
+

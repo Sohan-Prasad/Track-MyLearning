@@ -1,0 +1,19 @@
+1. what is mean by encapsulation?
+2. what are the problems it solves?
+3. what are the problems it brings, if we don't apply encapsulation?
+4. difference between the encapsulation and abstraction
+5. can a normal class called encapsulation?
+6. how to make normal class to a encapsulated class?
+7. why should we define variables as private?
+8. How to retrieve the variable, if the variables are private?
+9. If a variables are protected, default then can we say that it is encapsulated class? if not why?
+10.What is the difference between data hiding and encapsulation?
+11.Is encapsulation possible without getters and setters? Explain why.
+12.Why should we avoid directly accessing instance variables from outside the class?
+13.Can we apply validation inside setter methods? If yes, how?
+14.Can we make a class fully encapsulated? What are the conditions?
+15.What is the difference between read-only and write-only encapsulation?
+16.Can we achieve encapsulation using constructors instead of setter methods?
+17.How does encapsulation help in maintaining data integrity?
+18.Can we achieve encapsulation in inheritance? How do private variables behave in a child class?
+19.Give a real-time project-level example where encapsulation is necessary and explain how it protects data.
