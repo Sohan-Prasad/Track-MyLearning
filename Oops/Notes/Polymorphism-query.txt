@@ -1,0 +1,25 @@
+1. What is meant by polymorphism?
+2. Explain the term polymorphism.
+3. What are the problems that polymorphism solves?
+4. What problems can arise if we don't apply polymorphism?
+5. What is the necessity of creating multiple forms?
+6. What is meant by loose coupling?
+7. How can we achieve polymorphism in Java?
+8. When should we apply polymorphism?
+9. What problems can arise if we implement polymorphism improperly?
+10.What are the types of polymorphism?
+11.What is meant by compile-time polymorphism?
+12.What is meant by runtime polymorphism?
+13.What is method overloading?
+14.What is method overriding?
+15.What is the difference between compile-time polymorphism and runtime polymorphism?
+16.What are the rules for method overloading?
+17.Can we overload methods by changing only the return type? Why?
+18.Can we override static, private, and final methods? Explain why.
+19.Can we achieve method overriding without inheritance?
+20.What is dynamic method dispatch in Java?
+21.How does Java decide which overridden method to execute at runtime?
+22.Can a parent class reference hold a child class object? Why?
+23.What is the role of upcasting and downcasting in runtime polymorphism?
+24.How does polymorphism help achieve loose coupling and reduce code duplication?
+25.Give a real-time project-level example where polymorphism improves code reusability and maintainability.

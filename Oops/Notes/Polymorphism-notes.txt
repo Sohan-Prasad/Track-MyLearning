@@ -1,0 +1,429 @@
+
+POLYMORPHISM:
+
+1. Polymorphism is one of the main pillars of Object-Oriented Programming (OOP).
+2. The word polymorphism is derived from two words: "Poly" means many and "Morph" means forms.
+3. Polymorphism is a concept that allows a single method, object, or reference to take multiple forms and behave differently depending on the situation.
+4. It helps to write flexible, reusable, and maintainable code by allowing the same method name or reference to perform different behaviours.
+5. Polymorphism helps to reduce code duplication and achieve loose coupling.
+6. In Java, polymorphism is mainly achieved through method overloading and method overriding.
+
+Example:
+
+    class Employee {
+
+        void work() {
+            System.out.println("Employee is working");
+        }
+    }
+
+    class Developer extends Employee {
+
+        @Override
+        void work() {
+            System.out.println("Developer is writing code");
+        }
+    }
+
+    class Tester extends Employee {
+
+        @Override
+        void work() {
+            System.out.println("Tester is testing applications");
+        }
+    }
+
+
+NECESSITY OF POLYMORPHISM:
+
+- Without polymorphism, we may need to write separate methods or conditional statements for handling different types of objects.
+- As the application grows, adding new types may require modifying existing code repeatedly.
+- It increases code duplication and makes maintenance difficult.
+- Polymorphism allows different objects to perform their own implementations using a common method or reference.
+- It makes the application flexible because new implementations can be added without changing the existing code unnecessarily.
+
+
+PROBLEMS SOLVED BY POLYMORPHISM:
+
+- Reduces code duplication by providing a common structure for different implementations.
+- Improves code reusability by allowing different classes to follow the same method contract.
+- Helps achieve loose coupling between classes.
+- Makes the application easier to extend and maintain.
+- Allows different objects to respond differently to the same method call.
+
+
+LOOSE COUPLING:
+
+- Loose coupling means reducing the dependency between different classes or components.
+- One class should not depend heavily on the internal implementation of another class.
+- Instead of directly depending on specific implementations, a class can depend on a common parent class or interface.
+- Polymorphism helps achieve loose coupling by allowing different implementations to be used through a common reference.
+- It makes replacing or adding implementations easier without modifying the dependent class.
+
+Example:
+
+    interface Notification {
+        void sendMessage();
+    }
+
+    class EmailNotification implements Notification {
+
+        public void sendMessage() {
+            System.out.println("Sending Email");
+        }
+    }
+
+    class SMSNotification implements Notification {
+
+        public void sendMessage() {
+            System.out.println("Sending SMS");
+        }
+    }
+
+    class NotificationService {
+
+        void send(Notification notification) {
+            notification.sendMessage();
+        }
+    }
+
+- NotificationService depends on the Notification interface rather than a specific notification class.
+- We can pass EmailNotification or SMSNotification objects without changing the NotificationService implementation.
+
+
+HOW TO ACHIEVE POLYMORPHISM:
+
+- Polymorphism can be achieved through method overloading and method overriding.
+- Method overloading is used to achieve compile-time polymorphism.
+- Method overriding is used to achieve runtime polymorphism.
+- Runtime polymorphism generally requires inheritance or interface implementation.
+- Parent class references or interface references can hold objects of their respective child classes or implementing classes.
+
+
+TYPES OF POLYMORPHISM:
+
+There are two commonly discussed types of polymorphism in Java:
+
+1. Compile-Time Polymorphism
+2. Runtime Polymorphism
+
+
+1. COMPILE-TIME POLYMORPHISM:
+
+- Compile-time polymorphism is a type of polymorphism in which the method to be executed is determined by the compiler during compilation.
+- It is achieved through method overloading.
+- Multiple methods can have the same name but different parameter lists.
+- The compiler identifies the appropriate method based on the arguments passed during the method call.
+- It is also known as static polymorphism or early binding.
+
+Example:
+
+    class Calculator {
+
+        int add(int a, int b) {
+            return a + b;
+        }
+
+        double add(double a, double b) {
+            return a + b;
+        }
+
+        int add(int a, int b, int c) {
+            return a + b + c;
+        }
+    }
+
+- Here, the add() method is defined multiple times with different parameter lists.
+- The compiler identifies which add() method should be executed based on the arguments passed.
+
+
+2. RUNTIME POLYMORPHISM:
+
+- Runtime polymorphism is a type of polymorphism in which the method to be executed is determined at runtime.
+- It is achieved through method overriding.
+- A child class provides its own implementation of a method already defined in its parent class.
+- A parent class reference can hold a child class object.
+- When an overridden method is called, Java executes the method based on the actual object created, not the reference type.
+- It is also known as dynamic polymorphism or late binding.
+
+Example:
+
+    class Employee {
+
+        void work() {
+            System.out.println("Employee is working");
+        }
+    }
+
+    class Developer extends Employee {
+
+        @Override
+        void work() {
+            System.out.println("Developer is writing code");
+        }
+    }
+
+    class Tester extends Employee {
+
+        @Override
+        void work() {
+            System.out.println("Tester is testing applications");
+        }
+    }
+
+    public class Main {
+
+        public static void main(String[] args) {
+
+            Employee employee;
+
+            employee = new Developer();
+            employee.work();
+
+            employee = new Tester();
+            employee.work();
+        }
+    }
+
+Output:
+
+    Developer is writing code
+    Tester is testing applications
+
+- Here, the Employee reference holds different child class objects.
+- When employee.work() is called, Java executes the overridden method based on the actual object.
+- This behaviour is called runtime polymorphism.
+
+
+METHOD OVERLOADING:
+
+- Method overloading is a concept in which multiple methods have the same name but different parameter lists within the same class or an inherited class.
+- It is used to perform similar operations with different types or numbers of arguments.
+- Method overloading is an example of compile-time polymorphism.
+- The compiler identifies the appropriate method based on the method arguments.
+
+RULES FOR METHOD OVERLOADING:
+
+- Method names must be the same.
+- Parameter lists must be different.
+- We can change the number of parameters.
+- We can change the data types of parameters.
+- We can change the order of parameter data types.
+- Changing only the return type is not sufficient to achieve method overloading.
+- Static and non-static methods can be overloaded.
+
+Example:
+
+    class Calculator {
+
+        int add(int a, int b) {
+            return a + b;
+        }
+
+        double add(double a, double b) {
+            return a + b;
+        }
+
+        int add(int a, int b, int c) {
+            return a + b + c;
+        }
+    }
+
+
+METHOD OVERRIDING:
+
+- Method overriding is a concept in which a child class provides its own implementation of a method that is already defined in its parent class.
+- The method name and parameter list must be the same.
+- It allows the child class to provide specialized behaviour instead of using the parent's implementation.
+- Method overriding is an example of runtime polymorphism.
+- It requires inheritance or interface implementation.
+
+RULES FOR METHOD OVERRIDING:
+
+- The child class must inherit from the parent class or implement an interface.
+- The method name must be the same.
+- The parameter list must be the same.
+- The return type must be the same or covariant.
+- The access modifier cannot be more restrictive than the parent method's access modifier.
+- Static methods cannot be overridden; they are hidden when a child class defines a static method with the same signature.
+- Private methods cannot be overridden because they are not inherited by the child class.
+- Final methods cannot be overridden because they cannot be changed by child classes.
+- The @Override annotation is recommended to identify overridden methods.
+
+Example:
+
+    class Animal {
+
+        void sound() {
+            System.out.println("Animal makes a sound");
+        }
+    }
+
+    class Dog extends Animal {
+
+        @Override
+        void sound() {
+            System.out.println("Dog barks");
+        }
+    }
+
+
+DIFFERENCE BETWEEN METHOD OVERLOADING AND METHOD OVERRIDING:
+
+Method Overloading:
+- It is achieved by defining multiple methods with the same name but different parameter lists.
+- It can happen within the same class.
+- It is an example of compile-time polymorphism.
+- Inheritance is not required.
+- The compiler determines which method to execute based on the arguments.
+
+Method Overriding:
+- It is achieved when a child class provides its own implementation of a parent class method.
+- It involves inheritance or interface implementation.
+- It is an example of runtime polymorphism.
+- The actual object determines which overridden method is executed.
+
+
+DYNAMIC METHOD DISPATCH:
+
+- Dynamic method dispatch is the mechanism through which Java determines which overridden method should be executed at runtime.
+- It is an important part of runtime polymorphism.
+- A parent class reference can hold a child class object.
+- When an overridden method is called using that reference, Java executes the method belonging to the actual object.
+- The reference type determines which methods are accessible at compile time, while the actual object determines which overridden implementation executes at runtime.
+
+Example:
+
+    class Animal {
+
+        void sound() {
+            System.out.println("Animal sound");
+        }
+    }
+
+    class Dog extends Animal {
+
+        @Override
+        void sound() {
+            System.out.println("Dog barks");
+        }
+    }
+
+    public class Main {
+
+        public static void main(String[] args) {
+
+            Animal animal = new Dog();
+
+            animal.sound();
+        }
+    }
+
+Output:
+
+    Dog barks
+
+- Here, the reference type is Animal.
+- The actual object type is Dog.
+- Java executes the Dog class implementation of sound().
+- This is called dynamic method dispatch.
+
+
+UPCASTING AND DOWNCASTING:
+
+1. UPCASTING:
+
+- Upcasting means converting a child class reference into a parent class reference.
+- It can be performed automatically.
+- It allows us to access the inherited and overridden methods through a common parent reference.
+- It is commonly used to achieve runtime polymorphism.
+
+Example:
+
+    class Animal {
+
+        void sound() {
+            System.out.println("Animal sound");
+        }
+    }
+
+    class Dog extends Animal {
+
+        @Override
+        void sound() {
+            System.out.println("Dog barks");
+        }
+
+        void wagTail() {
+            System.out.println("Dog is wagging its tail");
+        }
+    }
+
+    public class Main {
+
+        public static void main(String[] args) {
+
+            Animal animal = new Dog();
+
+            animal.sound();
+        }
+    }
+
+
+2. DOWNCASTING:
+
+- Downcasting means converting a parent class reference back into a child class reference.
+- It requires explicit type casting.
+- It allows access to child-specific methods that are not available through the parent reference.
+- Downcasting should be performed carefully because an invalid cast results in ClassCastException.
+- We can use the instanceof operator to check the actual object type before downcasting.
+
+Example:
+
+    Animal animal = new Dog();
+
+    if (animal instanceof Dog) {
+
+        Dog dog = (Dog) animal;
+
+        dog.wagTail();
+    }
+
+
+PARENT CLASS REFERENCE HOLDING CHILD CLASS OBJECT:
+
+- In Java, a parent class reference can hold an object of its child class.
+- This is possible because a child class inherits the accessible properties and behaviours of its parent class.
+- It allows us to write common code that works with different child class objects.
+- However, using a parent reference, we can directly access only the members available through the parent reference type.
+- If a method is overridden, the child class implementation is executed at runtime.
+- Child-specific methods cannot be directly accessed through the parent reference without downcasting.
+
+
+POLYMORPHISM AND LOOSE COUPLING:
+
+- Polymorphism helps reduce direct dependencies between classes.
+- Instead of depending on a specific implementation, a class can depend on a common interface or parent class.
+- Different implementations can be passed through the same reference.
+- New implementations can be introduced without changing the existing dependent class.
+- This improves flexibility, extensibility, reusability, and maintainability.
+
+
+WHEN TO APPLY POLYMORPHISM:
+
+- When multiple classes need to perform the same operation in different ways.
+- When different implementations should follow a common contract.
+- When we want to avoid repeated conditional statements for different object types.
+- When we need to add new implementations without modifying existing business logic unnecessarily.
+- When we want to achieve loose coupling between different components.
+
+
+PROBLEMS CAUSED BY IMPROPER USE OF POLYMORPHISM:
+
+- Unnecessary inheritance can make the application difficult to understand.
+- Incorrect overriding can change the expected behaviour of parent classes.
+- Excessive abstraction can make simple code unnecessarily complex.
+- Improper downcasting can cause ClassCastException.
+- Poorly designed class relationships can increase dependencies instead of reducing them.
+- Creating polymorphism without a genuine need can make code harder to maintain.
+
