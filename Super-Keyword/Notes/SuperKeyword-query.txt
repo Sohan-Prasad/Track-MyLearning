@@ -1,0 +1,18 @@
+1. What is the meaning of the super keyword in Java?
+2. Why do we use the super keyword in Java?
+3. What does super actually refer to inside a child class?
+4. What is the relationship between the super keyword and inheritance?
+5. What is the difference between this and super keywords?
+6. How can we access parent class instance variables using the super keyword?
+7. What happens when both parent and child classes have instance variables with the same name?
+8. How can we call parent class methods using the super keyword?
+9. What happens when both parent and child classes have methods with the same name?
+10. What is method overriding, and how does super help in method overriding?
+11. How can we call a parent class constructor using super()?
+12. Why should super() be the first statement inside a child class constructor?
+13. What is the difference between super() and this()?
+14. Can we use both super() and this() inside the same constructor? Why?
+15. What happens if we don't explicitly call the parent class constructor using super()?
+16. Can we access private members of a parent class directly using super?
+17. Can we use the super keyword inside a static method? Why?
+18. Can we use the super keyword to access a grandparent class method directly?

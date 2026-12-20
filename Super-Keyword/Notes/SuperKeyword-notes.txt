@@ -1,0 +1,37 @@
+SUPER KEYWORD:
+
+- The super keyword in Java is a reference keyword used to refer to the immediate parent class object.
+- It is mainly used inside a child class to access the members (variables, methods and constructors) of its parent class.
+- It helps to differentiate between parent class members and child class members when they have the same name.
+- The super keyword is mainly used in inheritance to access parent class properties and behaviours.
+
+USES OF SUPER KEYWORD:
+
+1. Accessing Parent Class Instance Variables:
+- We use the super keyword to access instance variables of the immediate parent class.
+- It is useful when both parent and child classes have instance variables with the same name.
+- super.variable refers to the parent class variable.
+
+2. Accessing Parent Class Methods:
+- We use the super keyword to call methods of the immediate parent class.
+- It is especially useful when a child class overrides a method of its parent class.
+- super.methodName() calls the parent class implementation of that method.
+
+3. Calling Parent Class Constructor:
+- We use super() to call the constructor of the immediate parent class.
+- It helps to initialize parent class variables when creating a child class object.
+- The super() constructor call must be the first statement inside a child class constructor.
+- If we don't explicitly write super(), Java automatically inserts a no-argument super() call when applicable.
+
+IMPORTANT POINTS:
+
+- super refers to the immediate parent class.
+- super is mainly used in inheritance.
+- super.variable is used to access parent class instance variables.
+- super.methodName() is used to call parent class methods.
+- super() is used to call the parent class constructor.
+- super() and this() cannot be used together in the same constructor because both must be the first statement.
+- super cannot be used inside a static method.
+- We cannot directly access private members of a parent class using super.
+- If the parent class does not have an accessible no-argument constructor, the child class must explicitly call an accessible parent constructor.
+- super cannot directly access a grandparent class member by skipping the immediate parent class.
