@@ -1,0 +1,685 @@
+
+EXCEPTION HANDLING:
+
+1. Exception handling is an important concept in Java that helps manage unexpected situations during program execution.
+2. An exception is an unexpected event that occurs during program execution and interrupts the normal flow of the application.
+3. Exception handling allows us to handle these unexpected situations without terminating the application abnormally.
+4. It helps to maintain the normal flow of the application even when an exception occurs.
+5. Java provides different keywords such as try, catch, finally, throw, and throws to handle exceptions.
+
+Example:
+
+    public class Main {
+
+        public static void main(String[] args) {
+
+            int a = 10;
+            int b = 0;
+
+            try {
+                int result = a / b;
+                System.out.println(result);
+            }
+            catch (ArithmeticException e) {
+                System.out.println("Cannot divide by zero");
+            }
+        }
+    }
+
+Output:
+
+    Cannot divide by zero
+
+
+NECESSITY OF EXCEPTION HANDLING:
+
+- During application execution, unexpected situations may occur due to invalid input, unavailable resources, database failures, or network issues.
+- Without exception handling, these situations may terminate the application unexpectedly.
+- It helps to prevent abnormal program termination when an exception can be handled.
+- It allows developers to provide meaningful error messages instead of exposing technical details.
+- It helps maintain application stability and improves the user experience.
+
+
+PROBLEMS SOLVED BY EXCEPTION HANDLING:
+
+- Prevents unexpected application termination when exceptions are handled properly.
+- Helps maintain the normal flow of the application.
+- Makes debugging easier by identifying the reason for failures.
+- Helps manage database, file, and network-related failures.
+- Provides meaningful error responses to users.
+- Separates exception-handling logic from normal business logic.
+
+
+TYPES OF EXCEPTIONS:
+
+There are two main categories of exceptions in Java:
+
+1. Checked Exceptions
+2. Unchecked Exceptions
+
+
+1. CHECKED EXCEPTIONS:
+
+- Checked exceptions are exceptions that are checked by the compiler during compilation.
+- The programmer must either handle them using try-catch or declare them using the throws keyword.
+- They generally occur due to external conditions that an application may need to recover from.
+- They are subclasses of Exception, excluding RuntimeException and its subclasses.
+
+Examples:
+
+- IOException
+- SQLException
+- FileNotFoundException
+- ClassNotFoundException
+
+Example:
+
+    import java.io.FileReader;
+    import java.io.IOException;
+
+    public class Main {
+
+        public static void main(String[] args) {
+
+            try {
+                FileReader file = new FileReader("data.txt");
+            }
+            catch (IOException e) {
+                System.out.println("Unable to read the file");
+            }
+        }
+    }
+
+
+2. UNCHECKED EXCEPTIONS:
+
+- Unchecked exceptions are not checked by the compiler during compilation.
+- They generally occur due to programming mistakes or invalid operations.
+- Handling them using try-catch is optional from the compiler's perspective.
+- They are subclasses of RuntimeException.
+
+Examples:
+
+- ArithmeticException
+- NullPointerException
+- ArrayIndexOutOfBoundsException
+- NumberFormatException
+- ClassCastException
+
+Example:
+
+    public class Main {
+
+        public static void main(String[] args) {
+
+            String name = null;
+
+            try {
+                System.out.println(name.length());
+            }
+            catch (NullPointerException e) {
+                System.out.println("Name cannot be null");
+            }
+        }
+    }
+
+
+DIFFERENCE BETWEEN CHECKED AND UNCHECKED EXCEPTIONS:
+
+Checked Exceptions:
+- Checked by the compiler during compilation.
+- Must be handled or declared using throws.
+- Generally represent conditions that an application may recover from.
+- Examples: IOException, SQLException.
+
+Unchecked Exceptions:
+- Not checked by the compiler during compilation.
+- Handling or declaring them is not compulsory.
+- Often represent programming mistakes or invalid operations.
+- Examples: NullPointerException, ArithmeticException.
+
+
+EXCEPTION HIERARCHY:
+
+- In Java, Throwable is the root class for exceptions and errors.
+- Throwable has two major child classes: Exception and Error.
+- Exception represents conditions that applications may handle.
+- Error represents serious problems that applications generally cannot recover from.
+- RuntimeException is a subclass of Exception.
+- Unchecked exceptions are subclasses of RuntimeException.
+
+Hierarchy:
+
+    Object
+       |
+    Throwable
+       |
+       |-------------------|
+       |                   |
+    Exception             Error
+       |
+    RuntimeException
+
+Examples:
+
+    Exception:
+    - IOException
+    - SQLException
+
+    RuntimeException:
+    - NullPointerException
+    - ArithmeticException
+    - NumberFormatException
+
+    Error:
+    - OutOfMemoryError
+    - StackOverflowError
+
+
+DIFFERENCE BETWEEN EXCEPTION AND ERROR:
+
+Exception:
+- Represents an unexpected condition that an application may handle.
+- It can occur due to invalid input, file access, database operations, etc.
+- Developers can handle exceptions using try-catch.
+- Examples: IOException, SQLException.
+
+Error:
+- Represents a serious problem generally related to the JVM or system resources.
+- Applications generally cannot recover from errors.
+- Errors are not normally handled using try-catch.
+- Examples: OutOfMemoryError, StackOverflowError.
+
+
+EXCEPTION HANDLING KEYWORDS:
+
+Java provides five main keywords for exception handling:
+
+1. try
+2. catch
+3. finally
+4. throw
+5. throws
+
+
+1. TRY BLOCK:
+
+- The try block contains code that may cause an exception.
+- If an exception occurs inside the try block, the remaining statements in that block are skipped.
+- The exception is passed to the corresponding catch block.
+- A try block must be followed by at least one catch block or a finally block.
+
+Example:
+
+    try {
+        int result = 10 / 0;
+    }
+
+
+2. CATCH BLOCK:
+
+- The catch block is used to handle an exception thrown from the associated try block.
+- It receives the exception object as a parameter.
+- We can write multiple catch blocks to handle different exception types.
+- A catch block must follow a try block.
+
+Example:
+
+    try {
+        int result = 10 / 0;
+    }
+    catch (ArithmeticException e) {
+        System.out.println("Division by zero is not allowed");
+    }
+
+
+3. FINALLY BLOCK:
+
+- The finally block contains cleanup code.
+- It executes whether an exception occurs or not, in normal program execution.
+- It is commonly used to release resources.
+- It can be used with try-catch or try alone.
+- It may not execute if the JVM terminates abruptly.
+
+Example:
+
+    try {
+        System.out.println("Executing try block");
+    }
+    catch (Exception e) {
+        System.out.println("Exception occurred");
+    }
+    finally {
+        System.out.println("Finally block executed");
+    }
+
+
+4. THROW KEYWORD:
+
+- The throw keyword is used to explicitly throw an exception.
+- It is generally used when a particular condition violates business rules.
+- It can throw an existing exception or a custom exception object.
+
+Example:
+
+    public class Main {
+
+        public static void main(String[] args) {
+
+            int age = 16;
+
+            if (age < 18) {
+                throw new IllegalArgumentException("Age must be 18 or above");
+            }
+        }
+    }
+
+
+5. THROWS KEYWORD:
+
+- The throws keyword is used in a method declaration.
+- It indicates that a method may pass one or more exceptions to its caller.
+- It is mainly used with checked exceptions.
+- The calling method must handle the checked exception or declare it further.
+
+Example:
+
+    import java.io.IOException;
+
+    class FileService {
+
+        void readFile() throws IOException {
+
+            throw new IOException("Unable to read file");
+        }
+    }
+
+    public class Main {
+
+        public static void main(String[] args) {
+
+            FileService service = new FileService();
+
+            try {
+                service.readFile();
+            }
+            catch (IOException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+    }
+
+
+DIFFERENCE BETWEEN THROW AND THROWS:
+
+Throw:
+- Used to explicitly throw an exception.
+- Used inside a method or block.
+- Followed by an exception object.
+- Generally used to trigger an exception based on a condition.
+
+Throws:
+- Used to declare possible exceptions in a method signature.
+- Used in the method declaration.
+- Followed by exception class names.
+- Indicates that the caller may need to handle the declared exceptions.
+
+
+MULTIPLE CATCH BLOCKS:
+
+- Java allows multiple catch blocks for a single try block.
+- Each catch block handles a particular type of exception.
+- Only the first matching catch block is executed.
+- More specific exception types should be placed before their parent exception types.
+- A parent exception catch block should be placed after its child exception catch blocks.
+
+Example:
+
+    try {
+
+        int result = 10 / 0;
+
+        int[] numbers = {10, 20, 30};
+
+        System.out.println(numbers[5]);
+
+    }
+    catch (ArithmeticException e) {
+        System.out.println("Arithmetic exception occurred");
+    }
+    catch (ArrayIndexOutOfBoundsException e) {
+        System.out.println("Invalid array index");
+    }
+    catch (Exception e) {
+        System.out.println("Some other exception occurred");
+    }
+
+
+MULTI-CATCH BLOCK:
+
+- Multi-catch allows us to handle multiple exception types using a single catch block.
+- The | operator is used to separate exception types.
+- It reduces duplicate exception-handling code.
+- The listed exception types must not have a parent-child relationship.
+
+Example:
+
+    try {
+
+        int result = 10 / 0;
+
+    }
+    catch (ArithmeticException | NullPointerException e) {
+
+        System.out.println("Invalid operation occurred");
+    }
+
+
+NESTED TRY BLOCK:
+
+- A try block inside another try block is called a nested try block.
+- It allows us to handle exceptions at different levels.
+- An inner try block can handle a specific exception, while the outer try block handles other exceptions.
+
+Example:
+
+    public class Main {
+
+        public static void main(String[] args) {
+
+            try {
+
+                try {
+                    int result = 10 / 0;
+                }
+                catch (ArithmeticException e) {
+                    System.out.println("Inner exception handled");
+                }
+
+                int[] numbers = {10, 20};
+
+                System.out.println(numbers[5]);
+
+            }
+            catch (ArrayIndexOutOfBoundsException e) {
+                System.out.println("Outer exception handled");
+            }
+        }
+    }
+
+
+EXCEPTION PROPAGATION:
+
+- Exception propagation is the process of passing an exception from the method where it occurs to its calling method.
+- If a method does not handle an exception, the exception moves to its caller.
+- This process continues until the exception is handled.
+- If no method handles the exception, the thread terminates with an uncaught exception.
+
+Example:
+
+    class Service {
+
+        void process() {
+            int result = 10 / 0;
+        }
+
+        void execute() {
+            process();
+        }
+
+        void start() {
+            execute();
+        }
+    }
+
+    public class Main {
+
+        public static void main(String[] args) {
+
+            Service service = new Service();
+
+            try {
+                service.start();
+            }
+            catch (ArithmeticException e) {
+                System.out.println("Exception handled in main");
+            }
+        }
+    }
+
+
+TRY-WITH-RESOURCES:
+
+- Try-with-resources is a feature introduced in Java 7.
+- It is used to manage resources that implement AutoCloseable or Closeable.
+- Resources are automatically closed after the try block finishes.
+- It reduces the need to manually close resources using finally.
+- It is commonly used with files, database connections, and streams.
+
+Example:
+
+    import java.io.FileReader;
+    import java.io.IOException;
+
+    public class Main {
+
+        public static void main(String[] args) {
+
+            try (FileReader file = new FileReader("data.txt")) {
+
+                System.out.println("File opened successfully");
+
+            }
+            catch (IOException e) {
+
+                System.out.println("File operation failed");
+            }
+        }
+    }
+
+
+CUSTOM EXCEPTION:
+
+- A custom exception is a user-defined exception created to represent application-specific problems.
+- Java allows developers to create custom exceptions by extending Exception or RuntimeException.
+- It helps represent business-related failures with meaningful names.
+- Custom exceptions improve readability and maintainability.
+
+TYPES OF CUSTOM EXCEPTIONS:
+
+1. Custom Checked Exception
+2. Custom Unchecked Exception
+
+
+1. CUSTOM CHECKED EXCEPTION:
+
+- A custom checked exception is created by extending the Exception class.
+- The compiler requires it to be handled or declared using throws.
+- It can be used for application-specific conditions that callers are expected to handle.
+
+Example:
+
+    class InsufficientBalanceException extends Exception {
+
+        InsufficientBalanceException(String message) {
+            super(message);
+        }
+    }
+
+    class BankService {
+
+        void withdraw(double balance, double amount)
+                throws InsufficientBalanceException {
+
+            if (amount > balance) {
+                throw new InsufficientBalanceException(
+                    "Insufficient account balance"
+                );
+            }
+
+            System.out.println("Withdrawal successful");
+        }
+    }
+
+
+2. CUSTOM UNCHECKED EXCEPTION:
+
+- A custom unchecked exception is created by extending RuntimeException.
+- The compiler does not force the programmer to handle or declare it.
+- It can be used to represent invalid operations or business rule violations.
+
+Example:
+
+    class InvalidAgeException extends RuntimeException {
+
+        InvalidAgeException(String message) {
+            super(message);
+        }
+    }
+
+    class RegistrationService {
+
+        void register(int age) {
+
+            if (age < 18) {
+                throw new InvalidAgeException(
+                    "Age must be 18 or above"
+                );
+            }
+
+            System.out.println("Registration successful");
+        }
+    }
+
+
+DIFFERENCE BETWEEN CUSTOM CHECKED AND UNCHECKED EXCEPTIONS:
+
+Custom Checked Exception:
+- Extends the Exception class.
+- Must be handled or declared.
+- Compiler checks whether it is handled.
+- Suitable when the caller is expected to handle a recoverable condition.
+
+Custom Unchecked Exception:
+- Extends the RuntimeException class.
+- Handling or declaring it is optional.
+- Compiler does not check whether it is handled.
+- Commonly used for invalid operations and business rule violations.
+
+
+DIFFERENCE BETWEEN FINAL, FINALLY AND FINALIZE():
+
+Final:
+- final is a keyword.
+- It is used to restrict modification of variables, overriding of methods, and inheritance of classes.
+
+Finally:
+- finally is a block used in exception handling.
+- It is mainly used for cleanup operations.
+- It generally executes whether an exception occurs or not.
+
+Finalize():
+- finalize() was a method historically associated with garbage collection.
+- It was intended to be called before an object was reclaimed.
+- It is deprecated and should not be used for resource cleanup.
+
+
+EXCEPTION HANDLING IN METHOD OVERRIDING:
+
+- A child class can override a method that declares exceptions.
+- The overriding method can declare the same checked exception.
+- It can declare a narrower checked exception.
+- It cannot declare a broader or new checked exception than the parent method.
+- It can declare unchecked exceptions without these checked-exception restrictions.
+
+Example:
+
+    class Parent {
+
+        void readFile() throws IOException {
+            System.out.println("Reading file");
+        }
+    }
+
+    class Child extends Parent {
+
+        @Override
+        void readFile() throws FileNotFoundException {
+            System.out.println("Reading child file");
+        }
+    }
+
+
+BEST PRACTICES FOR EXCEPTION HANDLING:
+
+- Use specific exception classes instead of catching generic Exception unnecessarily.
+- Avoid empty catch blocks.
+- Do not use exceptions for normal program flow.
+- Provide meaningful error messages.
+- Log exceptions appropriately for debugging.
+- Use try-with-resources to manage resources.
+- Avoid exposing sensitive information in exception responses.
+- Handle exceptions at the appropriate application layer.
+- Create custom exceptions when application-specific errors need to be represented.
+- Do not unnecessarily catch and rethrow exceptions without adding meaningful information.
+
+
+REAL-TIME PROJECT EXAMPLE:
+
+GROCERY CREDIT MANAGEMENT SYSTEM (KAATHA):
+
+- Consider a grocery credit management application where customers purchase grocery items and maintain pending credit balances with shopkeepers.
+- The application allows customers to view their pending ledger and make payments.
+- During these operations, unexpected situations may occur.
+- For example, a customer may not exist, a shopkeeper may not be found, or a customer may try to pay more than the allowed amount.
+- Instead of allowing these situations to terminate the application, we can use exception handling.
+- We can create custom exceptions to represent application-specific problems.
+- The service layer can throw these exceptions when business rules are violated.
+- A global exception handler can catch these exceptions and return meaningful HTTP responses.
+
+Example:
+
+    class CustomerNotFoundException extends RuntimeException {
+
+        CustomerNotFoundException(String message) {
+            super(message);
+        }
+    }
+
+    class LedgerService {
+
+        public void checkCustomer(Long customerId) {
+
+            boolean customerExists = false;
+
+            if (!customerExists) {
+
+                throw new CustomerNotFoundException(
+                    "Customer not found with ID: " + customerId
+                );
+            }
+        }
+    }
+
+    @RestControllerAdvice
+    class GlobalExceptionHandler {
+
+        @ExceptionHandler(CustomerNotFoundException.class)
+        public ResponseEntity<String> handleCustomerNotFound(
+                CustomerNotFoundException exception) {
+
+            return ResponseEntity
+                    .status(HttpStatus.NOT_FOUND)
+                    .body(exception.getMessage());
+        }
+    }
+
+
+HOW EXCEPTION HANDLING IS APPLIED IN THE PROJECT:
+
+- CustomerNotFoundException represents a customer who does not exist.
+- LedgerService checks whether the customer exists before performing ledger operations.
+- If the customer is unavailable, the service throws CustomerNotFoundException.
+- GlobalExceptionHandler catches the exception using @ExceptionHandler.
+- ResponseEntity returns an appropriate HTTP status and error message.
+- The client receives a meaningful response instead of an uncontrolled server error.

@@ -1,0 +1,30 @@
+1. what is mean by exception?
+2. why should we handle exception?
+3. what are the problems it will bring, if we don't handle the exception?
+4. explain what are the types of exception?
+5. difference between the exception and error?
+6. how to handle errors?
+7. what is mean by runtime exception?
+8. what is mean by checked and unchecked Exception?
+9. explain the Hierarchy of an exception?
+10.how to handle checked exception?
+11.how to handle unchecked exception?
+12.explain about try, catch, finally, throws and throw?
+13.Is try alone allowed in java?
+14.what is mean try with resource?
+15.Is try and finally only allowed in java?
+16.What is the difference between throw and throws?
+17.Can we use multiple catch blocks with a single try block? Why?
+18.What is the difference between multiple catch blocks and a multi-catch block?
+19.Can we write a try block inside another try block? What is nested try?
+20.What happens if an exception occurs inside a catch block?
+21.What happens if an exception occurs inside a finally block?
+22.Can we have multiple finally blocks for a single try block?
+23.Is it possible to handle multiple exceptions using a single catch block?
+24.What is exception propagation in Java?
+25.What is the difference between final, finally, and finalize()?
+26.Can we create our own custom exceptions in Java? If yes, how?
+27.What is the difference between a custom checked exception and a custom unchecked exception?
+28.Can we override a method that declares an exception? What are the rules?
+29.What are best practices for exception handling in real-time projects?
+30.How is exception handling implemented in a real-time Java backend application using Spring Boot?
