@@ -1,0 +1,15 @@
+1. What is the meaning of the this keyword in Java?
+2. Why do we use the this keyword in Java?
+3. What does this actually refer to inside a class?
+4. What happens if we don't use the this keyword when accessing instance variables?
+5. What is the difference between a local variable and an instance variable?
+6. Why do we use this when the local variable name and instance variable name are the same?
+7. Can we access instance variables and instance methods using the this keyword?
+8. Can we use the this keyword inside a static method? Why?
+9. What is the difference between this.variable and variable?
+10. How can we use the this keyword to call one method from another method in the same class?
+11. What is a this() constructor call in Java?
+12. Why do we use this() to call one constructor from another constructor?
+13. What is the difference between this() and this?
+14. Why must a this() constructor call be the first statement inside a constructor?
+15. Can we pass the current object as an argument to another method or constructor using this?
