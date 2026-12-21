@@ -1,8 +1,9 @@
+
 import customexception.CustomException;
 import exceptionpropagation.ExceptionPropagation;
 import genericexception.GenericException;
 
-public class Main {
+public class ExceptionHandling {
     public static void main(String[] args) {
         System.out.println("==============GENERIC EXCEPTION==============");
         GenericException genericException = new GenericException();
@@ -16,5 +17,6 @@ public class Main {
         System.out.println("==============EXCEPTION PROPAGATION=============");
         ExceptionPropagation exceptionPropagation = new ExceptionPropagation();
         exceptionPropagation.exceptionPropagationAction();
+
     }
 }
