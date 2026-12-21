@@ -2,7 +2,8 @@ import constructorchaining.ConstructorChaining;
 import constructorcopymechanism.DeepCopy;
 import constructorcopymechanism.ShallowCopy;
 
-public class Main {
+public class Constructor
+{
     public static void main(String[] args) throws CloneNotSupportedException {
         System.out.println("===========COPY CONSTRUCTOR==============");
         System.out.println("===========DEEP COPY==============");
