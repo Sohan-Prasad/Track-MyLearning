@@ -1,0 +1,18 @@
+1. What is serialization in Java?
+2. Why do we need serialization, and what problem does it solve?
+3. What is the difference between serialization and deserialization?
+4. How does serialization work internally in Java?
+5. What is the purpose of the Serializable interface?
+6. Is Serializable a normal interface or a marker interface? Why?
+7. What happens if a class does not implement the Serializable interface?
+8. What are ObjectOutputStream and ObjectInputStream, and why do we use them?
+9. How can we serialize and deserialize an object in Java?
+10. Where can we store a serialized object, and can we transfer it over a network?
+11. What is the purpose of the transient keyword in serialization?
+12. What happens to static and transient variables during serialization?
+13. What is serialVersionUID, and why is it required?
+14. What happens if serialVersionUID is different during serialization and deserialization?
+15. Can we serialize an object that contains another object as an instance variable?
+16. What happens if a class contains a reference to an object that does not implement Serializable?
+17. How can serialization break the Singleton design pattern, and how can we prevent it using readResolve()?
+18. What are the real-time use cases, advantages, disadvantages and security considerations of serialization in modern Java applications?

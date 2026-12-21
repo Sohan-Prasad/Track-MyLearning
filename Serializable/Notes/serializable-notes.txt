@@ -1,0 +1,41 @@
+SERIALIZATION IN JAVA:
+
+- Serialization in Java is the process of converting an object's state into a byte stream so that it can be stored in a file, transferred over a network, or shared between systems.
+- Deserialization is the reverse process of converting the byte stream back into the original Java object.
+- Serialization is useful when an object needs to maintain its state even after the application is closed or when it needs to be transferred from one application to another.
+- For example, in an e-commerce application, an order object containing order ID, customer details, and product information can be serialized and stored or transferred for later processing.
+
+- Java provides built-in serialization through the Serializable interface, which belongs to the java.io package.
+- Serializable is a marker interface because it does not contain any methods. Implementing it tells the JVM that objects of that class are allowed to participate in Java's serialization mechanism.
+- If a class does not implement Serializable, attempting to serialize its object using Java's built-in serialization mechanism results in NotSerializableException.
+- ObjectOutputStream is used to serialize objects. Its writeObject() method converts an object into a byte stream.
+- ObjectInputStream is used to deserialize objects. Its readObject() method reads the byte stream and reconstructs the object.
+- FileOutputStream and FileInputStream are commonly used along with these classes to store and retrieve serialized objects from files.
+- Serialization can also be performed through network streams when objects need to be transferred between applications.
+
+- Java serialization works on the object's reachable object graph. This means that when an object contains references to other objects, those referenced objects are also serialized recursively.
+- Every referenced object in that object graph must implement Serializable unless it is excluded using transient or handled through custom serialization.
+- If an object contains a reference to a non-serializable object, serialization generally fails with NotSerializableException.
+- The transient keyword is used to exclude an instance variable from the default serialization process. After deserialization, that variable receives its default value unless it is explicitly restored.
+
+- For example, password or temporary authentication data can be marked transient to prevent them from being included in the serialized object.
+- Static variables are not serialized because they belong to the class rather than to an individual object. Serialization stores an object's instance state, not its class-level state.
+- The serialVersionUID is a unique version identifier used during serialization and deserialization to check whether the serialized object is compatible with the current class definition.
+- It is commonly declared as a private static final long variable. If the serialVersionUID of the serialized class and the current class do not match, deserialization generally throws InvalidClassException.
+
+- If serialVersionUID is not explicitly declared, Java generates one automatically. Changes to the class can cause the generated value to change, potentially creating compatibility problems.
+- When a class contains another custom object as an instance variable, that referenced class must also implement Serializable for default serialization to succeed.
+- Custom serialization can be implemented using private writeObject() and readObject() methods when specific fields need special handling during serialization and deserialization.
+- The readObject() method can restore transient fields or perform additional initialization after the default deserialization process.
+- Serialization can break the Singleton Design Pattern because deserializing a serialized Singleton object can create another instance.
+- The readResolve() method prevents this by replacing the newly deserialized object with the already existing Singleton instance.
+
+- For example, if a Singleton object is serialized and later deserialized, readResolve() returns the original instance instead of allowing a separate instance to be used.
+- Serialization is useful for storing application state, transferring objects between Java applications, caching objects, and supporting certain distributed or legacy systems.
+- Its advantages include preserving object state, supporting object transfer, and providing built-in mechanisms for handling object graphs.
+- Its disadvantages include tight coupling with Java class definitions, compatibility challenges when classes change, potentially large serialized data, and security risks.
+- Java native serialization should not be used blindly with untrusted data because malicious serialized input can trigger dangerous behavior during deserialization.
+- Sensitive information should be excluded or handled carefully. The transient keyword prevents default serialization of a field, but it does not encrypt or securely protect the information.
+
+- In modern applications, formats such as JSON, Protocol Buffers, and Avro are often preferred for API communication and cross-language data exchange because they are more interoperable and easier to manage.
+- Java serialization is different from JSON conversion. Java serialization produces a Java-specific binary representation, whereas JSON represents data in a language-independent text format.
