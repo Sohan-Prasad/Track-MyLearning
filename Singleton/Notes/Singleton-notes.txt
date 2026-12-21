@@ -1,0 +1,65 @@
+SINGLETON DESIGN PATTERN:
+
+- Singleton is one of the creational design patterns in Java.
+- It ensures that a class has only one instance within its intended scope and provides a global access point to access that instance.
+- Instead of creating multiple objects, the application reuses the same object whenever required.
+- It is mainly used when multiple components need to share a common instance.
+
+NEED FOR SINGLETON:
+
+- Singleton is used to control object creation and avoid unnecessary multiple instances.
+- It provides centralized access to shared resources and maintains a common state across application components.
+- It helps avoid repeated initialization of objects that should be shared.
+
+IMPLEMENTATION OF SINGLETON:
+
+- Declare a private static variable to hold the single instance of the class.
+- Make the constructor private to prevent external classes from creating objects using the new keyword.
+- Create a public static method to provide access to the instance.
+- Check whether the instance is null; if it is null, create an object; otherwise, return the existing object.
+- This ensures that multiple method calls return the same instance.
+
+THREAD-SAFE SINGLETON:
+
+- Thread safety ensures that multiple threads can access a shared object without creating multiple instances or causing unexpected behaviour.
+- Basic lazy initialization is not thread-safe because multiple threads may simultaneously find the instance as null and create separate objects.
+- We can achieve thread safety using synchronized, double-checked locking with volatile, or enum-based implementation.
+
+SYNCHRONIZED SINGLETON:
+
+- The synchronized keyword ensures that only one thread at a time can execute the synchronized method or block.
+- Other threads must wait until the current thread releases the lock.
+- It prevents multiple threads from creating separate instances.
+- Synchronization on every method call can reduce performance, even after the object has been created.
+
+DOUBLE-CHECKED LOCKING:
+
+- Double-checked locking is an optimized approach to implement thread-safe lazy initialization.
+- It uses two null checks to avoid unnecessary synchronization after the instance is created.
+- The first check avoids acquiring the lock when the instance already exists, while the second check prevents multiple object creation inside the synchronized block.
+- It uses the volatile keyword to ensure visibility and prevent problematic instruction reordering.
+
+USE CASES OF SINGLETON:
+
+- Logger: Provides centralized logging functionality across different application modules.
+- Configuration Manager: Maintains common application configurations such as database settings and environment details.
+- Cache Manager: Provides a shared instance to manage commonly accessed cached information.
+- Thread Pool Manager: Manages a shared executor service for background tasks.
+- Database Connection Pool Manager: Provides centralized management of database connection pooling.
+
+IMPORTANT POINTS:
+
+- Singleton is a creational design pattern.
+- A private constructor restricts external object creation.
+- A static variable holds the Singleton instance.
+- A public static method provides access to the instance.
+- Eager initialization creates the object during class initialization.
+- Lazy initialization creates the object when it is first requested.
+- Basic lazy initialization is not thread-safe.
+- synchronized provides mutual exclusion.
+- volatile provides visibility and ordering guarantees.
+- Multiple references to a Singleton point to the same object.
+- Singleton can be broken through reflection, serialization or cloning if appropriate protections are not implemented.
+- A Java Singleton generally guarantees one instance per class loader, not across an entire distributed application.
+- Singleton can introduce global state, tight coupling and testing difficulties.
+- Singleton should only be used when a shared instance is genuinely required.

@@ -1,0 +1,17 @@
+1. What is meant by Singleton?
+2. What is the need for Singleton?
+3. What problem does Singleton solve?
+4. What problems can arise if we don't use Singleton?
+5. When should we use Singleton?
+6. How do we implement the Singleton pattern?
+7. Explain the steps to make a class behave as a Singleton.
+8. Why is the constructor declared as private in a Singleton class?
+9. Can we create multiple objects of a Singleton class using different approaches? Explain.
+10. What is the difference between a normal class and a Singleton class?
+11. What is the difference between eager initialization and lazy initialization in Singleton?
+12. What happens if two threads try to create an object of a Singleton class simultaneously?
+13. Is the Singleton pattern thread-safe by default? Why or why not?
+14. What is the difference between a thread-safe Singleton and a non-thread-safe Singleton?
+15. Can we break the Singleton pattern using Reflection, Serialization, or Cloning?
+16. What are the different ways to implement the Singleton pattern in Java?
+17. What are the advantages and disadvantages of using the Singleton design pattern in real-time applications?
