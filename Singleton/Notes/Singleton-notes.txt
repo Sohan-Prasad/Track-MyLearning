@@ -39,27 +39,30 @@ DOUBLE-CHECKED LOCKING:
 - The first check avoids acquiring the lock when the instance already exists, while the second check prevents multiple object creation inside the synchronized block.
 - It uses the volatile keyword to ensure visibility and prevent problematic instruction reordering.
 
-USE CASES OF SINGLETON:
+BREAKING SINGLETON USING REFLECTION API:
 
-- Logger: Provides centralized logging functionality across different application modules.
-- Configuration Manager: Maintains common application configurations such as database settings and environment details.
-- Cache Manager: Provides a shared instance to manage commonly accessed cached information.
-- Thread Pool Manager: Manages a shared executor service for background tasks.
-- Database Connection Pool Manager: Provides centralized management of database connection pooling.
+- Reflection API allows us to inspect and manipulate classes, constructors, methods and fields at runtime.
+- Even though a Singleton class has a private constructor, Reflection can access that constructor by using getDeclaredConstructor().
+- The setAccessible(true) method allows Reflection to bypass Java access checks and access the private constructor.
+- By invoking newInstance() on the retrieved constructor, we can create another object of the Singleton class.
+- This breaks the Singleton principle because the class now has multiple instances.
+- We can verify this by comparing both object references using the == operator.
+- To prevent this, we can add a constructor-level check that throws an exception if an instance already exists.
+- However, an Enum Singleton is a stronger solution because Java prevents creating enum instances through Reflection.
 
-IMPORTANT POINTS:
+BREAKING SINGLETON USING SERIALIZATION:
 
-- Singleton is a creational design pattern.
-- A private constructor restricts external object creation.
-- A static variable holds the Singleton instance.
-- A public static method provides access to the instance.
-- Eager initialization creates the object during class initialization.
-- Lazy initialization creates the object when it is first requested.
-- Basic lazy initialization is not thread-safe.
-- synchronized provides mutual exclusion.
-- volatile provides visibility and ordering guarantees.
-- Multiple references to a Singleton point to the same object.
-- Singleton can be broken through reflection, serialization or cloning if appropriate protections are not implemented.
-- A Java Singleton generally guarantees one instance per class loader, not across an entire distributed application.
-- Singleton can introduce global state, tight coupling and testing difficulties.
-- Singleton should only be used when a shared instance is genuinely required.
+- Serialization converts an object into a byte stream so that it can be stored or transferred.
+- When a Singleton object implements the Serializable interface, its object state can be serialized and deserialized.
+- During deserialization, Java can create a new object instead of returning the existing Singleton instance.
+- This can break the Singleton principle by creating another instance.
+- To prevent this, we can implement the readResolve() method, which returns the existing Singleton instance during deserialization.
+- Enum Singleton automatically handles serialization and deserialization without creating another instance.
+
+BREAKING SINGLETON USING CLONING:
+
+- Cloning creates a copy of an existing object using the clone() method.
+- If a Singleton class implements the Cloneable interface, its object can potentially be duplicated through cloning.
+- This can create another instance and violate the Singleton principle.
+- To prevent this, we can override the clone() method and throw CloneNotSupportedException or return the existing instance.
+- This ensures that cloning does not create another Singleton object.
