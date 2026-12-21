@@ -1,4 +1,8 @@
-public class EmployeeService {
+package entity;
+
+import java.io.Serializable;
+
+public class EmployeeService implements Serializable,Cloneable {
     private static EmployeeService employeeService = null;
 
     private EmployeeService(){}
@@ -12,5 +16,9 @@ public class EmployeeService {
             }
         }
         return employeeService;
+    }
+
+    public Object clone() throws CloneNotSupportedException {
+       return super.clone();
     }
 }
