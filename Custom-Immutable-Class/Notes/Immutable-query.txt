@@ -1,0 +1,17 @@
+1. What is meant by immutability in Java?
+2. What is the difference between mutable and immutable objects?
+3. Can you explain immutability with a real-time example?
+4. How and what kind of objects can we make immutable?
+5. What problems does immutability solve?
+6. Why should we implement immutability in Java?
+7. What are the advantages and disadvantages of immutability?
+8. Does Java provide any built-in immutable classes? Give examples.
+9. Why is the String class immutable in Java?
+10. What is a custom immutable class, and why do we need it?
+11. What are the rules to follow when creating a custom immutable class?
+12. Why should we declare a class as final and its instance variables as private and final?
+13. Why should we avoid setter methods in an immutable class?
+14. Is declaring all variables as final enough to make a class immutable?
+15. What happens if an immutable class contains mutable objects such as List, Date or another custom object?
+16. What is defensive copying, and why is it required when creating custom immutable classes?
+17. How does immutability help in multithreading, thread safety and real-time applications?

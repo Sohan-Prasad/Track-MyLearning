@@ -1,0 +1,105 @@
+IMMUTABILITY IN JAVA:
+
+- Immutability means an object's state cannot be modified after its creation.
+- Once an object is initialized, its values remain unchanged throughout its lifetime.
+- If modification is required, a new object is created instead of modifying the existing object.
+
+MUTABLE VS IMMUTABLE:
+
+- Mutable objects allow modification of their internal state after creation.
+- Immutable objects do not allow modification of their internal state after creation.
+- Examples: ArrayList and StringBuilder are mutable, whereas String, Integer and LocalDate are immutable.
+
+NEED FOR IMMUTABILITY:
+
+- Prevents accidental modifications to object data.
+- Maintains data consistency and integrity.
+- Avoids unexpected side effects when objects are shared between classes.
+- Reduces synchronization requirements in multithreaded applications.
+
+REAL-TIME EXAMPLE:
+
+- Consider a banking transaction record containing transaction ID, amount and transaction date.
+- Once a transaction is completed, its details should not be modified.
+- If any correction is required, a new record should be created instead of modifying the original.
+- This maintains transaction history and audit integrity.
+
+ADVANTAGES AND DISADVANTAGES:
+
+- Improves data consistency, security and application predictability.
+- Immutable objects can be safely shared between multiple threads.
+- Reduces unexpected side effects and simplifies debugging.
+- Requires creating new objects for modifications, which may increase memory consumption.
+- Defensive copying of large mutable objects can introduce performance overhead.
+
+BUILT-IN IMMUTABLE CLASSES:
+
+- String, Integer, Double, Boolean, LocalDate, LocalTime, BigDecimal and BigInteger.
+- These classes do not allow their internal values to be modified after creation.
+- Collections.unmodifiableList() provides an unmodifiable view, but does not necessarily make the underlying list immutable.
+
+STRING IMMUTABILITY:
+
+- String objects cannot be modified after creation.
+- Allows multiple references to safely share String objects through the String Pool.
+- Improves thread safety and allows hashCode caching.
+- Prevents unexpected modifications to important values such as file paths and configuration details.
+- Methods like concat(), replace() and toUpperCase() return new String objects instead of modifying the original.
+
+CUSTOM IMMUTABLE CLASS:
+
+- A custom immutable class is a user-defined class whose object state cannot be modified after creation.
+- It is useful when business-specific objects need protection from unwanted modifications.
+- Example: EmployeeDetails, TransactionDetails and PaymentDetails.
+
+RULES TO CREATE A CUSTOM IMMUTABLE CLASS:
+
+- Declare the class as final to prevent inheritance.
+- Declare instance variables as private to prevent direct external access.
+- Declare instance variables as final to prevent reassignment.
+- Initialize all variables through the constructor.
+- Do not provide setter methods.
+- Provide getter methods to access the values.
+- Use defensive copying when handling mutable objects.
+
+IMPORTANCE OF PRIVATE AND FINAL:
+
+- Private prevents external classes from directly modifying instance variables.
+- Final ensures that a variable cannot be reassigned after initialization.
+- However, final does not make the referenced mutable object immutable.
+
+AVOIDING SETTER METHODS:
+
+- Setter methods allow modification of an object's internal state after creation.
+- Providing setters violates the immutability principle.
+- Therefore, values should be initialized through the constructor and accessed through getters.
+
+MUTABLE OBJECTS INSIDE IMMUTABLE CLASSES:
+
+- An immutable class may contain mutable objects such as ArrayList, Date or custom objects.
+- Declaring their references as final does not prevent modification of their internal data.
+- If the original mutable object is modified externally, the immutable class may also be affected.
+- Similarly, returning an internal mutable object through a getter exposes it to external modifications.
+
+DEFENSIVE COPYING:
+
+- Defensive copying creates a separate copy of a mutable object to protect the internal state.
+- In the constructor, copy incoming mutable objects instead of storing their original references.
+- In getter methods, return copies instead of exposing internal mutable references.
+- List.copyOf() provides an unmodifiable snapshot of a collection, but it is a shallow copy.
+- Deep copying is required when nested objects are also mutable.
+
+IMMUTABILITY IN MULTITHREADING:
+
+- Multiple threads can safely share immutable objects because their state cannot change after creation.
+- Prevents race conditions caused by modifications to shared object state.
+- Reduces the need for synchronization and simplifies concurrent programming.
+- However, immutability of one object does not automatically make the entire application thread-safe.
+
+REAL-TIME APPLICATIONS:
+
+- Banking: Protects completed transaction records.
+- E-commerce: Maintains consistent order details.
+- Employee Management: Protects employee information.
+- Microservices: Shares consistent request and response objects.
+- Configuration Management: Safely shares application configuration across components.
