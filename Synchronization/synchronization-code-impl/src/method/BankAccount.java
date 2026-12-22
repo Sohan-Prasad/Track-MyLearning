@@ -1,4 +1,4 @@
-package entity;
+package method;
 
 public class BankAccount {
 

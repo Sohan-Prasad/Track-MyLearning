@@ -1,10 +1,9 @@
-package entity;
+package staticscope;
 public class BankTransaction {
 
     private static int transactionCount = 0;
 
-    public static synchronized void
-    updateTransactionCount() {
+    public static synchronized void updateTransactionCount() {
 
         transactionCount++;
 
