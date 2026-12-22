@@ -1,0 +1,23 @@
+1. What is synchronization in Java?
+2. Why do we need synchronization in Java?
+3. What problem does synchronization solve?
+4. What is a thread, and how is it related to synchronization?
+5. What happens when multiple threads access the same resource at the same time?
+6. What is a race condition in Java?
+7. What is a critical section in Java?
+8. What is a shared resource?
+9. What happens if multiple threads try to modify the same variable simultaneously?
+10. What is a thread-safe application?
+11. How does synchronization prevent data inconsistency?
+12. How can we achieve synchronization in Java?
+13. What is a synchronized method?
+14. What is a synchronized block?
+15. What is the difference between a synchronized method and a synchronized block?
+16. Can we synchronize a static method in Java?
+17. What is the difference between synchronizing a static method and a non-static method?
+18. Can we use synchronization with constructors?
+19. What is an object lock in Java?
+20. What happens when one thread acquires a lock?
+21. Can multiple threads execute a synchronized method simultaneously on the same object?
+22. What are the disadvantages of synchronization?
+23. What happens if a thread never releases a lock?

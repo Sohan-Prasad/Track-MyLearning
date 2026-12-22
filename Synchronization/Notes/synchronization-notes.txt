@@ -1,0 +1,33 @@
+INTRODUCTION:
+
+- Synchronization in Java is a mechanism used to control access to shared resources when multiple threads are executing simultaneously.
+- It ensures that only one thread at a time can execute a synchronized section of code using the same lock.
+- It helps prevent data inconsistency and unexpected results when multiple threads modify shared data.
+- A shared resource is any variable, object, or data that can be accessed by multiple threads.
+- Thread safety means that a program behaves correctly even when multiple threads access shared resources simultaneously.
+- A race condition occurs when multiple threads access and modify shared data simultaneously, causing unexpected results.
+- A critical section is a part of the code where shared resources are accessed or modified.
+
+HOW SYNCHRONIZATION WORKS:
+
+- In Java, synchronization is mainly achieved using the synchronized keyword.
+- Synchronization allows only one thread at a time to execute a synchronized section of code using the same lock.
+- We can achieve synchronization using synchronized methods and synchronized blocks.
+- A synchronized method allows only one thread at a time to execute that method on the same object.
+- A synchronized block allows us to synchronize only a specific section of code instead of the entire method.
+- A non-static synchronized method locks the current object (this).
+- A static synchronized method locks the class-level monitor associated with the class.
+- Every Java object has an intrinsic lock, also called a monitor lock.
+- When a thread enters a synchronized method or block, it must acquire the associated lock.
+- If another thread already holds the same lock, the new thread must wait until the lock is released.
+- Once the executing thread completes the synchronized method or block, it automatically releases the lock.
+- Synchronization cannot be directly applied to constructors because constructors cannot be declared with the synchronized keyword.
+
+ADVANTAGES AND DISADVANTAGES:
+
+- Synchronization prevents race conditions when multiple threads modify shared resources.
+- It helps maintain data consistency and improves thread safety.
+- It provides mutual exclusion and memory visibility guarantees between threads using the same monitor lock.
+- Synchronization is useful in banking applications, ticket booking systems, inventory management, and other applications where multiple users may update the same data.
+- Excessive synchronization can reduce application performance because threads may spend time waiting for locks.
+- Improper synchronization can lead to deadlocks, where threads wait indefinitely for locks held by one another.
