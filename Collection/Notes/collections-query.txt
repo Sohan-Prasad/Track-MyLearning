@@ -1,0 +1,138 @@
+1. Fundamentals and Architecture:
+
+1. What is the Collection Framework in Java? Why was it introduced, and what problems did developers face before its introduction?
+2. What is the difference between Collection and Collections? Why are they designed as separate entities?
+3. Explain the complete Collection Framework hierarchy. Why does Map exist outside the Collection interface?
+4. What is the difference between Iterable, Collection, List, Set, Queue and Deque?
+5. Why does Java provide interfaces instead of directly providing implementation classes?
+6. Can we create an object of the Collection interface? If not, how do we achieve runtime polymorphism with collections?
+7. Why doesn't Map extend the Collection interface? Can we treat a Map as a Collection?
+8. What is the difference between legacy collection classes and modern collection classes?
+9. Why does Java support both legacy classes like Vector and modern classes like ArrayList?
+10. What is the difference between an Abstract class and an Interface in the Collection Framework?
+
+
+
+2. List Interface and Its Implementations:
+
+1. What is the List interface? What characteristics differentiate it from Set and Queue?
+2. What is the internal data structure used by ArrayList? Explain its internal working.
+3. What is the default capacity of ArrayList? When and how does resizing happen internally?
+4. What happens when we insert an element in the middle of an ArrayList? Explain the internal shifting mechanism.
+5. Why is accessing an element in ArrayList faster than LinkedList?
+6. How does LinkedList internally work? Is it implemented using a singly linked list or doubly linked list?
+7. Why does LinkedList implement both List and Deque?
+8. What happens internally when we insert or delete an element in LinkedList?
+9. What is the difference between ArrayList and LinkedList in terms of memory allocation, insertion, deletion and retrieval?
+10. What is Vector? How is it different from ArrayList internally?
+11. Is every method in Vector synchronized? If not, identify its synchronized and non-synchronized methods.
+12. If Vector's add() method is not synchronized but addElement() is synchronized, how does that work internally?
+13. Does Vector allow null values and duplicate elements?
+14. What is Stack in Java? Why is it considered a legacy class?
+15. Why is ArrayDeque generally preferred over Stack for stack operations?
+
+
+3 Set Interface and Its Implementations:
+
+1. What is the Set interface? How does it ensure that duplicate elements are not allowed?
+2. How does HashSet internally work? Explain the relationship between HashSet and HashMap.
+3. When we insert an object into HashSet, what happens internally from hashing to storage?
+4. What is the purpose of hashCode() and equals() methods? Why should both be overridden?
+5. What happens if two different objects return the same hash code?
+6. What happens if two objects are equal according to equals() but return different hash codes?
+7. Can HashSet store null values? Why?
+8. Why doesn't HashSet maintain insertion order?
+9. How does LinkedHashSet maintain insertion order internally?
+10. How does TreeSet maintain sorted order? What data structure does it use internally?
+11. What happens when we insert a null value into TreeSet?
+12. What is the difference between Comparable and Comparator in TreeSet?
+13. What happens if we insert custom objects into TreeSet without implementing Comparable or providing a Comparator?
+14. Can we modify an object after inserting it into HashSet? What problems can occur if its hash code changes?
+15. What is the difference between HashSet, LinkedHashSet and TreeSet in terms of internal implementation and performance?
+
+4. Queue and Deque:
+
+1. What is Queue? Explain FIFO with a real-time scenario.
+2. What is the difference between Queue and Deque?
+3. Explain the difference between add(), offer(), remove(), poll(), element() and peek().
+4. What happens when we insert an element into a bounded queue that is already full?
+5. How does LinkedList implement Queue internally?
+6. What is PriorityQueue? Does it follow FIFO or priority-based ordering?
+7. How does PriorityQueue internally maintain its elements?
+8. What is a Binary Heap? Explain its relationship with PriorityQueue.
+9. Does PriorityQueue guarantee that all its elements are stored in sorted order?
+10. Why doesn't PriorityQueue allow null values?
+11. What is ArrayDeque? How does it work internally?
+12. How does ArrayDeque implement both Stack and Queue operations?
+13. How do push(), pop(), offerFirst(), offerLast(), pollFirst() and pollLast() work internally?
+14. Does ArrayDeque allow null values? Why?
+15. What is the difference between ArrayDeque and LinkedList when both are used as a Queue?
+
+5. Map Interface:
+
+1. What is Map? Why doesn't it extend Collection?
+2. How does HashMap internally work from inserting a key-value pair to retrieving it?
+3. What happens internally when we execute put() with an existing key?
+4. How does HashMap calculate the bucket index from a key's hash code?
+5. What happens when two different keys generate the same bucket index?
+6. Explain collision handling in HashMap.
+7. What is the difference between a linked list and a red-black tree inside a HashMap bucket?
+8. Under what conditions does HashMap convert a bucket's linked list into a tree?
+9. What is the load factor? Why is its default value 0.75?
+10. What happens internally when HashMap reaches its threshold?
+11. Does HashMap maintain insertion order? If not, how does LinkedHashMap maintain it?
+12. How does TreeMap maintain sorted key order?
+13. Why does HashMap allow one null key while Hashtable doesn't?
+14. What is the difference between HashMap, Hashtable, ConcurrentHashMap and LinkedHashMap?
+15. What happens if we use a mutable object as a HashMap key and modify it after insertion?
+
+6. Iteration and Internal Mechanisms:
+
+1. What is Iterable? Why is it the root interface for the Collection hierarchy?
+2. What is the difference between Iterator and ListIterator?
+3. What is Spliterator? Why was it introduced in Java 8?
+4. What is the difference between Iterator, ListIterator and Spliterator?
+5. What happens internally when we use an enhanced for loop?
+6. What is the difference between iterator() and listIterator()?
+7. What is fail-fast behavior? How does it work internally?
+8. What are modCount and expectedModCount? How are they related?
+9. What is ConcurrentModificationException? When and why does it occur?
+10. Is fail-fast behavior guaranteed in every situation?
+11. What is a fail-safe iterator? Is fail-safe an official Java terminology?
+12. How does CopyOnWriteArrayList work internally?
+13. Why doesn't CopyOnWriteArrayList throw ConcurrentModificationException during concurrent modification?
+14. What is the difference between a normal ArrayList iterator and a CopyOnWriteArrayList iterator?
+15. What is the difference between weakly consistent and fail-fast iterators?
+
+7. Comparable, Comparator and Sorting:
+
+1. What is Comparable? Why do we need it?
+2. What is Comparator? Why do we need it when Comparable already exists?
+3. What is the difference between natural ordering and custom ordering?
+4. How does Collections.sort() work internally?
+5. Does Collections.sort() support all Collection implementations?
+6. Why can't we directly sort a HashSet using Collections.sort()?
+7. How can we sort a HashSet or LinkedHashSet?
+8. What happens if we try to sort custom objects without implementing Comparable or providing Comparator?
+9. What is the difference between compareTo() and compare()?
+10. Why should we avoid subtraction when comparing integer values?
+11. Can we create multiple Comparator implementations for the same class?
+12. What is the difference between sorting a TreeSet using Comparable and Comparator?
+
+8. Advanced and Real-Time Scenarios:
+
+1. Suppose two threads try to modify an ArrayList simultaneously. What problems can occur?
+2. Why is Collections.synchronizedList() provided when Vector already exists?
+3. Is using Collections.synchronizedList() enough to safely iterate over a list?
+4. How does ConcurrentHashMap achieve thread safety without locking the entire map for every operation?
+5. What is the difference between synchronized collections and concurrent collections?
+6. If we need frequent read operations and very few write operations, which List implementation would you choose and why?
+7. If we need to maintain insertion order while preventing duplicates, which collection would you choose?
+8. If we need to retrieve the highest-priority task first, which collection would you choose?
+9. If we need fast searching using unique employee IDs, which collection would you choose?
+10. If we need to maintain sorted employee records based on salary, which collection would you choose?
+11. What happens if an object is inserted into a HashSet and its equality-related fields are modified?
+12. If we remove elements from a collection while iterating, what is the correct approach?
+13. How would you choose a collection for a system handling millions of records?
+14. If a collection is thread-safe, does that mean all operations performed on it are atomic?
+15. How would you prevent duplicate requests in a concurrent application using Java collections?
